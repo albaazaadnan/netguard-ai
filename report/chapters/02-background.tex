@@ -1,0 +1,60 @@
+\chapter{Theoretical background}
+\section{From flow measurements to decisions}
+Let $x\in\mathbb{R}^{86}$ denote a prepared flow and let $y=1$ denote an attack. Each detector produces a score $s(x)$ oriented so that higher values indicate greater suspicion. The decision rule flags a flow when its score exceeds a threshold $\tau$. The score may be an estimated probability, a reconstruction error or a discrepancy learned from data. A value of $0.5$ has no common interpretation across these scales.
+
+Supervised classifiers use examples with known labels to learn a boundary. A detector trained on normal traffic instead estimates what ordinary examples look like. This distinction concerns the data and training objective. A neural network can implement either strategy.
+
+\section{Gradient-boosted trees}
+XGBoost builds an ensemble of decision trees. A tree can split flows by duration, then apply a different packet-length rule on each branch. At round $t$, a new tree $f_t$ adjusts the previous prediction margin $F_{t-1}$,
+\[
+ F_t(x)=F_{t-1}(x)+\eta f_t(x).
+\]
+The learning rate $\eta$ limits each update. For binary classification the sigmoid maps the final margin to an attack score. Each round seeks a tree that reduces the loss while controlling complexity. A common regularised objective for a candidate tree with $T$ leaf weights $w_j$ is
+\[
+ \mathcal L_t=\sum_i \ell(y_i,F_{t-1}(x_i)+f_t(x_i))
+ +\gamma T+\frac{\lambda}{2}\sum_{j=1}^T w_j^2 .
+\]
+The last two terms penalise extra leaves and large corrections. The model can learn interactions among features without a manually specified rule for every combination.
+
+\clearpage
+\section{Multilayer perceptron}
+A multilayer perceptron (MLP) transforms the input through successive layers. With $h_0=x$, a hidden layer computes
+\[
+ h_l=\phi(W_lh_{l-1}+b_l).
+\]
+The matrix $W_l$ combines the previous activations, $b_l$ shifts the result and a nonlinear function such as $\phi(z)=\max(0,z)$ allows the network to represent more than a linear boundary.
+
+For a binary target, a sigmoid output $p_i$ can be trained with binary cross-entropy,
+\[
+ L=-\frac{1}{n}\sum_i\left[y_i\log p_i+(1-y_i)\log(1-p_i)\right].
+\]
+A confident mistake receives a large penalty. Backpropagation computes the gradients used to update the weights. For mutually exclusive classes, a softmax output assigns probabilities to the available names and the loss penalises low probability on the correct name.
+
+\section{Autoencoder}
+An encoder $g$ maps the flow into a latent representation $z=g(x)$. A decoder $h$ reconstructs the original features as $\hat x=h(z)$. One possible anomaly score is the mean squared reconstruction error,
+\[
+ s(x)=\frac{1}{d}\sum_{j=1}^d(x_j-\hat x_j)^2,\qquad d=86.
+\]
+Training on normal examples encourages accurate reconstruction of familiar patterns. A large error can indicate an unusual flow. Features measured on large scales can dominate the sum, so the choice of scaling affects what the model treats as unusual.
+
+A detector can also reconstruct some attacks accurately. Conversely, a rare legitimate activity can produce a large error. Testing both attack recall and false alarms reveals these two failure modes.
+
+\clearpage
+\section{Generative adversarial networks}
+A generative adversarial network (GAN) trains two models together. The generator $G$ transforms a random input $z$ into a synthetic flow. The discriminator $D$ learns to distinguish training examples from generated examples. The original minimax objective is
+\begin{align*}
+ \min_G\max_D V(D,G)
+ &=\mathbb E_{x\sim p_{\mathrm{data}}}[\log D(x)]\\
+ &\quad+\mathbb E_{z\sim p_z}[\log(1-D(G(z)))] .
+\end{align*}
+A discriminator receives a reward for recognising the source of its input. The generator learns to produce samples that are harder to distinguish from training examples.
+
+\subsection{Turning a GAN into a detector}
+The adversarial objective alone does not specify an attack score. A real example in this objective means a record drawn from the training data. A generated example comes from the generator. Neither designation identifies an attack.
+
+One approach searches for a latent input whose generated flow resembles the observation and uses the residual as an anomaly score. Other approaches compare internal feature representations. The GAN implementation in Chapter 5 must identify the score actually used and how it was calibrated.
+
+\section{What the comparison can establish}
+If the supervised models see labeled attacks while other models only see normal examples, performance differences reflect both model design and the information available during training. Threshold selection can introduce further supervision when it uses labeled validation attacks. Reporting these choices separately makes the comparison interpretable.
+
+Consider an unfamiliar attack that resembles ordinary traffic in the measured features. A classifier may assign it a low attack probability, and a reconstruction model may reproduce it accurately. The separate withheld-family test measures whether either method detects such cases in this dataset.

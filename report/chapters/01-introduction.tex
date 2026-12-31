@@ -1,0 +1,32 @@
+\chapter{Introduction and problem statement}
+\section{The cost of an alert}
+A network monitoring system must decide which traffic deserves attention. A missed attack may leave an incident unnoticed. Each false alarm consumes time that an analyst could spend investigating a real incident. The volume of ordinary traffic makes this trade-off important even when error rates appear small. For example, a false positive rate of $0.1\%$ would produce 1,000 alerts per million benign flows.
+
+This study examines those decisions at the level of a network flow. Each record summarises an exchange of packets through measurements such as duration, packet length and time between packets. The detector assigns a score to the record. A threshold turns that score into a decision to flag the flow or leave it unmarked.
+
+\section{Problem statement}
+A model can recognise variations of attacks represented in its training set and still fail on a family it has never encountered. A single test score can hide this distinction, particularly when a few high-volume families account for most attacks. We therefore ask the following question.
+
+\begin{quote}\itshape
+How do XGBoost, a multilayer perceptron, an autoencoder and a generative adversarial network compare in detecting known and withheld attack families, and how many benign flows do they flag?
+\end{quote}
+
+The comparison uses a shared preparation of CIC-IDS2017. The main test contains both benign traffic and attacks from known classes. A separate partition contains attacks from six withheld families. The two tests answer different questions and require separate results.
+
+\clearpage
+\section{Objectives}
+\textbf{Measure detection under common conditions.} We use XGBoost as the supervised baseline. Each model receives the same test flows. We examine the proportion of attacks detected, the false positive rate and the reliability of alerts as the decision threshold changes.
+
+\medskip
+\noindent\textbf{Locate failures by family.} We retain the original family of each attack for evaluation. This lets us identify which attacks a binary detector misses even when it produces only a score and a yes-or-no decision.
+
+\medskip
+\noindent\textbf{Separate detection from identification.} A detector that raises an alert for a denial-of-service flow has succeeded at binary detection. A classifier asked to name the attack must also select the correct family. We evaluate identification only for models trained to produce the same class names.
+
+\section{Scope and interpretation}
+The experiments assess recorded flows under a fixed labeling policy. An alert is a decision about one flow. Several flows may belong to one incident, so a count of detected flows cannot establish how many incidents an analyst would discover.
+
+The withheld families provide a controlled test of what happens when an attack label is absent during training. They come from the same underlying dataset. This design leaves open the question of how performance would change on a different network or in a later period.
+
+\section{Report structure}
+Chapter 2 explains the four learning methods. Chapters 3 and 4 describe the data and evaluation protocol. Chapter 5 documents each implementation. Chapter 6 compares results across the shared tasks, and Chapter 7 draws conclusions. Chapter 8 collects supporting material.

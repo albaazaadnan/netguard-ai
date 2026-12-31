@@ -1,0 +1,27 @@
+/* Keep native focus, type-ahead, form labels and mobile pickers. */
+.study select{border-radius:10px;cursor:pointer;box-shadow:0 1px 3px #10271b0d}
+.study select:disabled{cursor:default}
+.study select:hover:not(:disabled){border-color:var(--wire)}
+.study option:checked{background:var(--selection);color:var(--ink)}
+@supports (appearance:base-select){
+  .study .flow-choice select,.study select,.study select::picker(select){appearance:base-select}
+  .study select{align-items:center;gap:10px}
+  .study .flow-choice select::picker-icon{display:none}
+  .study select::picker(select){
+    border:1px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);
+    box-shadow:0 10px 32px #1636261c,0 2px 6px #11291d0d;
+    padding:5px;margin-block:5px;max-height:min(46dvh,360px);
+    max-width:calc(100vw - 24px);overscroll-behavior:contain;scrollbar-width:thin
+  }
+  .study option{
+    padding:9px 12px;min-height:38px;border-radius:8px;cursor:pointer;
+    font:450 14px/1.35 Inter,sans-serif;display:flex;align-items:center;gap:12px
+  }
+  .study option::checkmark{order:1;margin-left:auto;color:var(--green)}
+  .study option:is(:hover,:focus-visible,:checked){background:var(--selection);color:var(--ink)}
+  .study option:focus-visible{outline:1px solid var(--green);outline-offset:-2px}
+  @media(prefers-reduced-motion:no-preference){
+    .study select:open::picker(select){animation:open-picker .18s var(--ease)}
+  }
+}
+@keyframes open-picker{from{opacity:.35;translate:0 -3px}}

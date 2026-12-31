@@ -1,0 +1,57 @@
+\chapter{Experimental methodology}
+\section{Common evaluation protocol}
+The unit of evaluation is a flow. We use the partitions in Table~\ref{tab:splits} to distinguish three tasks. The first two use binary decisions. The third requires a classifier trained to output specific class names.
+
+\begin{enumerate}
+\item \textbf{Detection on known classes.} Each model scores the same 284,675 test flows. The positive class contains 56,967 attacks. The remaining 227,708 flows carry the BENIGN label.
+\item \textbf{Detection on withheld families.} We apply the same decision rule to 887 attacks from six families absent from training. We report recall overall and for each family. The partition contains no negative examples, so it cannot measure false alarm rates or ROC area.
+\item \textbf{Identification.} We evaluate the ten known classes, including BENIGN, only for classifiers with the same output labels. The withheld families have no corresponding output in this task.
+\end{enumerate}
+
+\section{Training and threshold selection}
+The training split defines the pool available to each model. For supervised training, the targets supply class information. For normal-only training, the model owner documents which rows were selected and whether the subset retains attempted attacks mapped to BENIGN. Any model-specific scaling must use parameters fitted on the training subset.
+
+Each implementation reports its threshold and whether it was fixed in advance or selected using validation data. The test sets must remain outside model selection. We record training time, hardware and, where available, prediction time on the same number of flows. Timings from different hardware describe individual runs and cannot establish a speed ranking on their own.
+
+\clearpage
+\section{Binary metrics}
+Let $TP$ and $FN$ count detected and missed attacks. Let $FP$ and $TN$ count benign flows that triggered an alert or passed without one. The report gives highest priority to recall, false positive rate and area under the precision--recall curve.
+
+\begin{align*}
+ R&=\frac{TP}{TP+FN} & \mathrm{FPR}&=\frac{FP}{FP+TN}\\[4pt]
+ P&=\frac{TP}{TP+FP} & \mathrm{Accuracy}&=\frac{TP+TN}{TP+TN+FP+FN}
+\end{align*}
+Recall $R$ measures coverage of attacks. Precision $P$ answers a different question: among alerts, what fraction are attacks? The false positive rate conditions on benign flows. Accuracy describes all decisions together. Because roughly four in five known-test flows are benign, an always-benign classifier would achieve about 80\% accuracy with zero attack recall.
+
+\[
+ F_\beta=(1+\beta^2)\frac{PR}{\beta^2P+R}.
+\]
+We report $F_1$ for equal emphasis on precision and recall and $F_2$ to give missed attacks greater weight. A higher $F_2$ alone cannot establish whether the false alarm rate is acceptable.
+
+\section{Curves and score distributions}
+Sweeping the threshold produces pairs of false positive rate and recall for the ROC curve, and pairs of recall and precision for the precision--recall curve. Their areas are
+\[
+ \mathrm{ROC\!-\!AUC}=\int_0^1 R(u)\,du,\qquad
+ \mathrm{PR\!-\!AUC}=\int_0^1 P(r)\,dr ,
+\]
+where $u$ denotes the false positive rate and $r$ denotes recall. XGBoost uses trapezoidal integration. We distinguish this from average precision when comparing implementations. A confusion matrix describes one operating point. Class-specific score distributions help explain where the threshold falls relative to the two populations.
+
+\clearpage
+\section{Detection by attack family}
+For a true attack family $k$, let $n_k$ be its number of flows. Binary detection recall for that family is
+\[
+ D_k=\frac{\#\{\text{flows of family }k\text{ flagged as attacks}\}}{n_k}.
+\]
+The evaluator obtains the family from the dataset. A detector that flags 16 of 20 DDoS flows has $D_k=80\%$ in this illustrative example, even if it has no output named DDoS. We retain the counts alongside the percentages so that small samples remain visible.
+
+\section{Multiclass metrics}
+For a classifier predicting class names, we count each class in turn as positive and the rest as negative. Per-class recall $R_k$ requires the exact name. A DDoS flow assigned another attack label counts as a classification error even though the prediction would raise an alert.
+
+Let $K$ denote the number of classes and $N$ the total number of flows. For each $M$ in $\{P,R,F_1\}$, the macro average and the support-weighted F1 are
+\[
+ M_{\mathrm{macro}}=\frac{1}{K}\sum_{k=1}^K M_k,\qquad
+ F_{1,\mathrm{weighted}}=\sum_{k=1}^K\frac{n_k}{N}F_{1,k}.
+\]
+Macro F1 averages the individual class scores. A rare class contributes as much as a common class. Weighted F1 gives more influence to classes with larger support. Multiclass accuracy is the sum of the confusion matrix diagonal divided by $N$.
+
+We prioritise macro F1, macro recall and recall by attack type. Macro precision and weighted F1 provide complementary evidence. Accuracy is secondary in both tasks. For any undefined metric, the comparison must state the denominator or the convention used.

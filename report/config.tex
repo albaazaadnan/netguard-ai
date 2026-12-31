@@ -1,0 +1,25 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,hypertexnames=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdftitle={Network Intrusion Detection Using Machine Learning and Deep Learning: A Comparative Study},pdfauthor={Adnan Al Baaza, Hazem Douzi, Ayoub El-Moujahid, Mohamed Errahmouni}}
+\linespread{1.15}
+\pagestyle{plain}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\arraystretch}{1.16}
+% A compact Latin Modern chapter heading leaves room for tables and plots.
+\makeatletter
+\def\@makechapterhead#1{\begingroup\parindent\z@\raggedright
+{\Large\bfseries Chapter \thechapter\par}\vskip 12pt
+{\huge\bfseries #1\par}\vskip 23pt\endgroup}
+
+\makeatother
+% Replace each entire draftnote command with your own paragraphs.
+\newcommand{\draftnote}[2]{\par\smallskip\noindent\begingroup
+\setlength{\fboxsep}{7pt}\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{#1}\quad\textit{#2}}}\endgroup\par\smallskip}
+\newcommand{\plotfile}[3]{\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{#1}
+\caption{#2}\label{fig:#3}\end{figure}}

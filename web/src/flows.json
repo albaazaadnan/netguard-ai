@@ -1,0 +1,266 @@
+[
+  {
+    "protocol": "TCP",
+    "durationUs": 81379,
+    "packets": 9,
+    "bytes": 324
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 245669,
+    "packets": 34,
+    "bytes": 42078
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 119302728,
+    "packets": 4414,
+    "bytes": 7565216
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 119991832,
+    "packets": 11048,
+    "bytes": 2866364
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 42666100,
+    "packets": 13,
+    "bytes": 400
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 35253112,
+    "packets": 309,
+    "bytes": 116087
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 5039303,
+    "packets": 10,
+    "bytes": 2418
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 5087203,
+    "packets": 11,
+    "bytes": 4749
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 60170368,
+    "packets": 315,
+    "bytes": 231560
+  },
+  {
+    "protocol": "UDP",
+    "durationUs": 72018464,
+    "packets": 16,
+    "bytes": 768
+  },
+  {
+    "protocol": "UDP",
+    "durationUs": 64094084,
+    "packets": 4,
+    "bytes": 192
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 8476610,
+    "packets": 40,
+    "bytes": 7805
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 2190,
+    "packets": 6,
+    "bytes": 0
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 7014362,
+    "packets": 51,
+    "bytes": 0
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 66185000,
+    "packets": 24,
+    "bytes": 2310
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 5780200,
+    "packets": 14,
+    "bytes": 11615
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 5429826,
+    "packets": 16,
+    "bytes": 11615
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 10752381,
+    "packets": 13,
+    "bytes": 12009
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 10702641,
+    "packets": 11,
+    "bytes": 3769
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 35977,
+    "packets": 15,
+    "bytes": 11953
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 174007,
+    "packets": 17,
+    "bytes": 11920
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 110883488,
+    "packets": 24,
+    "bytes": 3333
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 115509560,
+    "packets": 21,
+    "bytes": 5200
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 3313140,
+    "packets": 7,
+    "bytes": 356
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 102565512,
+    "packets": 18,
+    "bytes": 3916
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 17061480,
+    "packets": 7,
+    "bytes": 239
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 101000112,
+    "packets": 4,
+    "bytes": 16
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 401018,
+    "packets": 10,
+    "bytes": 1176
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 4056257,
+    "packets": 12,
+    "bytes": 109
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 9255327,
+    "packets": 28,
+    "bytes": 307
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 43,
+    "packets": 3,
+    "bytes": 0
+  },
+  {
+    "protocol": "ICMP",
+    "durationUs": 3759619,
+    "packets": 32,
+    "bytes": 0
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 753462,
+    "packets": 42,
+    "bytes": 2854
+  },
+  {
+    "protocol": "UDP",
+    "durationUs": 190,
+    "packets": 4,
+    "bytes": 486
+  },
+  {
+    "protocol": "UDP",
+    "durationUs": 130,
+    "packets": 4,
+    "bytes": 486
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 1,
+    "packets": 2,
+    "bytes": 0
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 72,
+    "packets": 2,
+    "bytes": 0
+  },
+  {
+    "protocol": "ICMP",
+    "durationUs": 3153844,
+    "packets": 4,
+    "bytes": 0
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 1937542,
+    "packets": 24,
+    "bytes": 3137
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 12342858,
+    "packets": 55,
+    "bytes": 4753
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 2498383,
+    "packets": 28,
+    "bytes": 3137
+  },
+  {
+    "protocol": "UDP",
+    "durationUs": 198,
+    "packets": 4,
+    "bytes": 558
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 8476610,
+    "packets": 40,
+    "bytes": 7805
+  },
+  {
+    "protocol": "TCP",
+    "durationUs": 62,
+    "packets": 2,
+    "bytes": 0
+  }
+]

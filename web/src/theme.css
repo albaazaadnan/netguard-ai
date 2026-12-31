@@ -1,0 +1,26 @@
+@font-face{font-family:Manrope;src:url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Inter;src:url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Source Code Pro';src:url('@fontsource-variable/source-code-pro/files/source-code-pro-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:swap}
+
+:root {
+  --wire:#95c9af;
+  --trace:#009a5b;
+  --warning:#b04222;
+  --selection:#baf2d6;
+  --tint:#f1f9f5;
+  --paper:#fdfdfd;
+  --ink:#030303;
+  --muted:#606561;
+  --line:#e2e7e4;
+  --green:#0e7e4e;
+  --hover:#007243;
+  --mono:'Source Code Pro',monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
+  font:450 16px/1.6 Inter,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  color-scheme:light;
+  --bar:72px;
+  scrollbar-color:#bfcac4 var(--paper);
+}
+@media(max-width:900px){:root{--bar:64px}}

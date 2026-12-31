@@ -1,0 +1,329 @@
+{
+  "raw_sha256": {
+    "monday.csv": "51fe5dc962626efb4ae70dce0303072fb780da0932822b651202ee9c2fbc1aff",
+    "tuesday.csv": "e2a0a5b631dfc6b455cc9f9a88b944110637d70a7f74171473925f76f38b6b0c",
+    "wednesday.csv": "bf46c5f3c792e8817381f724511229569606918eaf07ac986d7a2592b6341bc2",
+    "thursday.csv": "78a4d11eaf473d099e30e71ddb01e0f38218e844c0a9cdd36602145d674af482",
+    "friday.csv": "ebd499e6f23bd59f9cb81bec28178491b02b925fa5640a24215c9437d79482d0"
+  },
+  "python": {
+    "features": [
+      "Flow Duration",
+      "Total Fwd Packet",
+      "Total Bwd packets",
+      "Total Length of Fwd Packet",
+      "Total Length of Bwd Packet",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Bwd PSH Flags",
+      "Fwd URG Flags",
+      "Bwd URG Flags",
+      "Fwd RST Flags",
+      "Bwd RST Flags",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Packet Length Min",
+      "Packet Length Max",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWR Flag Count",
+      "ECE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Fwd Segment Size Avg",
+      "Bwd Segment Size Avg",
+      "Fwd Bytes/Bulk Avg",
+      "Fwd Packet/Bulk Avg",
+      "Fwd Bulk Rate Avg",
+      "Bwd Bytes/Bulk Avg",
+      "Bwd Packet/Bulk Avg",
+      "Bwd Bulk Rate Avg",
+      "Subflow Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Bwd Bytes",
+      "FWD Init Win Bytes",
+      "Bwd Init Win Bytes",
+      "Fwd Act Data Pkts",
+      "Fwd Seg Size Min",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min",
+      "ICMP Code",
+      "ICMP Type",
+      "Total TCP Flow Time",
+      "is_icmp",
+      "Protocol_0.0",
+      "Protocol_1.0",
+      "Protocol_6.0",
+      "Protocol_17.0"
+    ],
+    "model_sha256": "33215b6e9c2ad5bf369c7c551a2fe0ce7db613b428368cf3d0d28f4a7df1c10c",
+    "xgboost": "3.2.0",
+    "sklearn": "1.7.1",
+    "partitions": {
+      "train": {
+        "count": 1431951,
+        "groups": 1225096,
+        "labels": {
+          "BENIGN": 1140495,
+          "DoS Hulk": 113161,
+          "DDoS": 68172,
+          "Portscan": 52573,
+          "Infiltration - Portscan": 43166,
+          "DoS GoldenEye": 5435,
+          "FTP-Patator": 2823,
+          "DoS Slowloris": 2763,
+          "SSH-Patator": 2118,
+          "DoS Slowhttptest": 1245
+        }
+      },
+      "val": {
+        "count": 291320,
+        "groups": 244376,
+        "labels": {
+          "BENIGN": 226322,
+          "DoS Hulk": 22756,
+          "Portscan": 19900,
+          "DDoS": 13469,
+          "Infiltration - Portscan": 5996,
+          "DoS GoldenEye": 1072,
+          "DoS Slowloris": 575,
+          "FTP-Patator": 546,
+          "SSH-Patator": 434,
+          "DoS Slowhttptest": 250
+        }
+      },
+      "test": {
+        "count": 284675,
+        "groups": 244370,
+        "labels": {
+          "BENIGN": 227708,
+          "DoS Hulk": 22551,
+          "DDoS": 13503,
+          "Portscan": 10264,
+          "Infiltration - Portscan": 7811,
+          "DoS GoldenEye": 1060,
+          "FTP-Patator": 603,
+          "DoS Slowloris": 521,
+          "SSH-Patator": 409,
+          "DoS Slowhttptest": 245
+        }
+      },
+      "zeroday": {
+        "count": 887,
+        "groups": 887,
+        "labels": {
+          "Botnet": 736,
+          "Web Attack - Brute Force": 73,
+          "Infiltration": 36,
+          "Web Attack - XSS": 18,
+          "Web Attack - SQL Injection": 13,
+          "Heartbleed": 11
+        }
+      }
+    },
+    "overlaps": {
+      "train/val": {
+        "group": 0,
+        "encoded": 0
+      },
+      "train/test": {
+        "group": 0,
+        "encoded": 0
+      },
+      "train/zeroday": {
+        "group": 0,
+        "encoded": 0
+      },
+      "val/test": {
+        "group": 0,
+        "encoded": 0
+      },
+      "val/zeroday": {
+        "group": 0,
+        "encoded": 0
+      },
+      "test/zeroday": {
+        "group": 0,
+        "encoded": 0
+      }
+    },
+    "cohorts": {
+      "zeroday": {
+        "count": 887,
+        "confusion": [
+          [
+            0,
+            0
+          ],
+          [
+            887,
+            0
+          ]
+        ],
+        "scores": {
+          "Botnet": {
+            "min": 3.6e-05,
+            "mean": 0.003221,
+            "max": 0.003898
+          },
+          "Heartbleed": {
+            "min": 0.000285,
+            "mean": 0.006945,
+            "max": 0.01473
+          },
+          "Infiltration": {
+            "min": 3.5e-05,
+            "mean": 0.001618,
+            "max": 0.024678
+          },
+          "Web Attack - Brute Force": {
+            "min": 0.000194,
+            "mean": 0.000272,
+            "max": 0.000557
+          },
+          "Web Attack - SQL Injection": {
+            "min": 0.000485,
+            "mean": 0.0135,
+            "max": 0.048421
+          },
+          "Web Attack - XSS": {
+            "min": 0.000256,
+            "mean": 0.000306,
+            "max": 0.000313
+          }
+        }
+      },
+      "test": {
+        "count": 284675,
+        "confusion": [
+          [
+            227704,
+            4
+          ],
+          [
+            16,
+            56951
+          ]
+        ],
+        "metrics": {
+          "Recall": 0.9997191356399319,
+          "False Positive Rate": 1.7566356913239764e-05,
+          "Precision": 0.9999297691159688,
+          "F1-score": 0.9998244412843875,
+          "F2-score": 0.9997612552357078,
+          "Accuracy": 0.9999297444454203,
+          "ROC-AUC": 0.999999919093986,
+          "PR-AUC": 0.999999677873978
+        },
+        "delta": {
+          "Recall": -1.1102230246251565e-16,
+          "False Positive Rate": 0.0,
+          "Precision": 0.0,
+          "F1-score": -1.1102230246251565e-16,
+          "F2-score": 0.0,
+          "Accuracy": -1.1102230246251565e-16,
+          "ROC-AUC": 0.0,
+          "PR-AUC": 0.0
+        }
+      }
+    },
+    "split_matches": true
+  },
+  "browser": {
+    "browser": "159.0.8154.113",
+    "model_sha256": "33215b6e9c2ad5bf369c7c551a2fe0ce7db613b428368cf3d0d28f4a7df1c10c",
+    "tolerance": 1e-06,
+    "cohorts": {
+      "zeroday": {
+        "count": 887,
+        "max_error": 0,
+        "changed_decisions": 0,
+        "nearest": {
+          "position": 75,
+          "python": 0.048421040177345276,
+          "browser": 0.048421040177345276
+        }
+      },
+      "test": {
+        "count": 284675,
+        "max_error": 0,
+        "changed_decisions": 0,
+        "nearest": {
+          "position": 238213,
+          "python": 0.5094501376152039,
+          "browser": 0.5094501376152039
+        }
+      }
+    }
+  },
+  "attempted_withheld": {
+    "test": {
+      "Botnet": 584,
+      "Infiltration": 1,
+      "Web Attack - Brute Force": 200,
+      "Web Attack - SQL Injection": 1,
+      "Web Attack - XSS": 89
+    },
+    "train": {
+      "Botnet": 2900,
+      "Infiltration": 34,
+      "Web Attack - Brute Force": 896,
+      "Web Attack - SQL Injection": 3,
+      "Web Attack - XSS": 462
+    },
+    "val": {
+      "Botnet": 583,
+      "Infiltration": 10,
+      "Web Attack - Brute Force": 196,
+      "Web Attack - SQL Injection": 1,
+      "Web Attack - XSS": 104
+    }
+  },
+  "reused_flow_id_rows": {
+    "train/val": 164820,
+    "train/test": 165644,
+    "train/zeroday": 112,
+    "val/test": 109059,
+    "val/zeroday": 93,
+    "test/zeroday": 91
+  }
+}

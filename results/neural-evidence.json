@@ -1,0 +1,131 @@
+{
+  "checkpoints": {
+    "model.pt": "a2b329e9c674fc1a1d51e73d46a40e7053f37a52f566184b0f104e3f0e58d9a7",
+    "E2_A_log.pth": "ec7db97234fb3e51b6dec961078c8f12f1a63360dd6dccce9bcb08a72a7e29f6",
+    "mlp_preprocessing.joblib": "189b447c44788faef6793eaeb7ac422b00d7ad929e0719c54374c1a8322de65d",
+    "xgb": "33215b6e9c2ad5bf369c7c551a2fe0ce7db613b428368cf3d0d28f4a7df1c10c"
+  },
+  "thresholds": {
+    "mlp": 0.5,
+    "ae": 0.024739069864153862
+  },
+  "numpy": "2.3.4",
+  "onnxruntime": "1.20.1",
+  "splits": {
+    "zeroday": {
+      "mlp": {
+        "count": 887,
+        "nearest": 0.0585719496011734,
+        "matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            887,
+            0
+          ]
+        ],
+        "onnx": {
+          "max_abs": 1.1316222980894963e-7,
+          "max_scaled": 1.1316222980894963e-7,
+          "changed": 0
+        },
+        "saved": {
+          "max_abs": 1.6763806343078613e-8,
+          "max_scaled": 1.6763806343078613e-8,
+          "changed": 0
+        },
+        "browser": {
+          "count": 887,
+          "max_abs": 1.2586679076775908e-7,
+          "max_scaled": 1.2586679076775908e-7,
+          "changed": 0
+        }
+      },
+      "ae": {
+        "count": 887,
+        "nearest": 0.02298811636865139,
+        "matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            704,
+            183
+          ]
+        ],
+        "onnx": {
+          "max_abs": 0.00244140625,
+          "max_scaled": 0.000001350955192869118,
+          "changed": 0
+        },
+        "browser": {
+          "count": 887,
+          "max_abs": 0.005859375,
+          "max_scaled": 0.0000010807641542952944,
+          "changed": 0
+        }
+      }
+    },
+    "test": {
+      "mlp": {
+        "count": 284675,
+        "nearest": 0.5499869585037231,
+        "matrix": [
+          [
+            227701,
+            7
+          ],
+          [
+            12,
+            56955
+          ]
+        ],
+        "onnx": {
+          "max_abs": 2.682209014892578e-7,
+          "max_scaled": 2.682209014892578e-7,
+          "changed": 0
+        },
+        "saved": {
+          "max_abs": 4.3213367462158203e-7,
+          "max_scaled": 4.3213367462158203e-7,
+          "changed": 0
+        },
+        "browser": {
+          "count": 284675,
+          "max_abs": 9.834766387939453e-7,
+          "max_scaled": 9.834766387939453e-7,
+          "changed": 0
+        }
+      },
+      "ae": {
+        "count": 284675,
+        "nearest": 0.02473914809525013,
+        "matrix": [
+          [
+            211832,
+            15876
+          ],
+          [
+            4666,
+            52301
+          ]
+        ],
+        "onnx": {
+          "max_abs": 0.03125,
+          "max_scaled": 0.00000253917674642249,
+          "changed": 0
+        },
+        "browser": {
+          "count": 284675,
+          "max_abs": 0.046875,
+          "max_scaled": 0.0000046551573684412324,
+          "changed": 0
+        }
+      }
+    }
+  },
+  "chrome": "159.0.8154.113"
+}

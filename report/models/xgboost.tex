@@ -1,0 +1,90 @@
+% Adnan Al Baaza. Sources: notebooks 04 and 05, global split only.
+\section{XGBoost baseline}\label{sec:xgb}
+\subsection{Architecture and principle}
+We fitted two independent ensembles to the same 86 input features. The binary model produces an attack score. The second model estimates a probability for each of ten known labels, including BENIGN. Both use the boosting procedure described in Chapter 2. The separate objectives let us examine whether a mistake concerns the presence of an attack or its specific name.
+
+\subsection{Hyperparameters}
+Both runs used 100 boosting rounds, a maximum tree depth of 6, learning rate 0.1 and random seed 42. We used histogram-based tree construction on the CPU.
+
+\begin{table}[htbp]\centering\small
+\caption{Task-specific XGBoost settings and measured fit times.}
+\begin{tabular}{@{}lll@{}}\toprule
+Setting & Binary & Ten classes\\\midrule
+Objective & \texttt{binary:logistic} & \texttt{multi:softprob}\\
+Validation loss & Log loss & Multiclass log loss\\
+Decision & Score above 0.5 & Largest probability\\
+Training time & 44.34 seconds & 4.43 minutes\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Training process}
+We loaded the prepared training and validation partitions, using the binary target for detection and an integer encoding of the training class names for identification. The validation set supplied log loss during fitting. Both runs retained all 100 rounds without early stopping. We used the fixed binary decision threshold for both the known-class and withheld-family tests.
+
+\clearpage
+\subsection{Binary classification results}
+The binary detector flagged 56,951 of 56,967 attacks in the known-class test set. At the fixed threshold of 0.5, it missed 16 attacks and raised four false alarms among 227,708 benign flows (Table~\ref{tab:xmatrix}). The curves in Figure~\ref{fig:xcurves} show how performance varied across thresholds.
+
+\begin{table}[htbp]\centering
+\caption{Binary predictions on the known-class test.}\label{tab:xmatrix}
+\begin{tabular}{@{}lrrr@{}}\toprule
+True label & Predicted benign & Predicted attack & Total\\\midrule
+BENIGN & 227,704 & 4 & 227,708\\
+Attack & 16 & 56,951 & 56,967\\\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Binary test metrics. Areas use the zero-to-one scale.}
+\begin{tabular}{@{}lrlr@{}}\toprule
+Metric & Value & Metric & Value\\\midrule
+Recall & 99.9719\% & False positive rate & 0.00176\%\\
+Precision & 99.9930\% & Accuracy & 99.9930\%\\
+F1 & 99.9824\% & F2 & 99.9761\%\\
+ROC-AUC & 0.99999992 & PR-AUC & 0.99999968\\\bottomrule
+\end{tabular}\end{table}
+
+\plotfile{figures/xgboost/curves.pdf}{ROC and precision--recall curves for the known-class test. These curves exclude the six withheld families.}{xcurves}
+
+\clearpage
+\subsection{Multiclass classification results}
+On the same 284,675 flows, the ten-class model assigned 284,660 correct labels. Its 15 errors included both missed attacks and confusion between attack families.
+
+\begin{table}[htbp]\centering\small
+\caption{Multiclass test metrics including BENIGN.}
+\begin{tabular}{@{}lrlr@{}}\toprule
+Macro F1 & 99.9222\% & Macro recall & 99.9046\%\\
+Macro precision & 99.9398\% & Weighted F1 & 99.9947\%\\
+Accuracy & 99.9947\% & Errors & 15\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=.36\textheight,keepaspectratio]{figures/xgboost/matrix.pdf}
+\caption{Rows show true classes. Columns A--J follow the same order. Blank cells indicate zero. The right panel shows recall for each class.}\label{fig:xmulti}
+\end{figure}
+
+Twelve attack flows received the BENIGN label. Five belonged to Infiltration -- Portscan, a known class distinct from the withheld Infiltration label. Two benign flows received the DoS GoldenEye label. The remaining error was a GoldenEye flow classified as DoS Slowhttptest. It would still have raised an alert.
+
+DoS Slowhttptest had the lowest recall, with 244 correct labels out of 245. A single error reduced its recall by about 0.41 percentage points. One error among 22,551 Hulk flows reduced that class's recall by only 0.0044 points.
+
+\clearpage
+\subsection{Generalization to unseen attacks}
+We applied the same binary detector to 887 attacks from six families excluded from training. At the original threshold of 0.5, the detector classified every flow as BENIGN. Recall fell from 99.9719\% on known attacks to 0\% in each withheld family.
+
+\begin{table}[!htbp]\centering\small
+\caption{Binary detection by withheld family.}\label{tab:xwithheld}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Family & Attacks & Detected & Recall\\\midrule
+Botnet & 736 & 0 & 0\%\\
+Web brute force & 73 & 0 & 0\%\\
+Infiltration & 36 & 0 & 0\%\\
+Web XSS & 18 & 0 & 0\%\\
+Web SQL injection & 13 & 0 & 0\%\\
+Heartbleed & 11 & 0 & 0\%\\\midrule
+Total & 887 & 0 & 0\%\\\bottomrule
+\end{tabular}\end{table}
+
+\plotfile{figures/xgboost/unseen.pdf}{Binary scores for withheld attacks. Each line spans the observed range, the dot marks the mean and the dashed line marks the decision threshold.}{xunseen}
+
+The highest attack score was 0.048421, on a web SQL injection flow. Even a threshold of 0.1 would have missed all 887 attacks.
+
+\subsection{Discussion and limitations}
+Both models performed well on familiar traffic. Only the binary detector was tested on withheld families. Botnet accounted for 736 of the 887 attacks, yet excluding it would still leave 151 missed attacks. Small samples such as the 11 Heartbleed flows limit what we can infer about future traffic.
+
+These results motivate testing whether an autoencoder or a GAN can detect more withheld attacks at a comparable false positive rate. That comparison requires benign flows from the common test set because the withheld partition contains only attacks.

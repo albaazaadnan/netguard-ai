@@ -1,0 +1,25 @@
+% Hazem Douzi owns global preprocessing and models/mlp.tex.
+% Use the team's global preprocessing notebook. State which dataset revision you used.
+\chapter{Dataset and preprocessing}\label{ch:data}
+\section{Dataset and class distribution}
+% Report the starting population, class counts before and after cleaning and the unit of observation.
+\draftnote{Hazem}{Describe the CIC-IDS2017 files and insert the original class distribution.}
+\section{Cleaning and labeling}
+% Document invalid values, duplicate groups and conflicting labels. Trace the attempted cases through the pipeline.
+\draftnote{Hazem}{Explain the cleaning steps and why attempted attacks are included in BENIGN.}
+\section{Feature preparation}
+% List excluded identifiers and targets. Explain encoding, scaling and what was fitted on training data.
+\draftnote{Hazem}{Show how the pipeline produced 86 features. Document checks for leakage.}
+\section{Shared partitions}
+% Check these counts against the final shared files. Add group construction, random seed and overlap checks.
+\begin{table}[htbp]\centering
+\caption{Shared partitions loaded by the XGBoost notebooks.}\label{tab:splits}
+\begin{tabular}{@{}lrl@{}}\toprule
+Partition & Flows & Purpose\\\midrule
+Training & 1,431,951 & Fit model parameters\\
+Validation & 291,320 & Evaluate training choices\\
+Known-class test & 284,675 & Measure detection and identification\\
+Withheld attacks & 887 & Evaluate unseen families\\\midrule
+Total & 2,008,833 & \\\bottomrule
+\end{tabular}\end{table}
+\draftnote{Hazem}{Verify Table~\ref{tab:splits} and explain how groups and withheld families were assigned.}

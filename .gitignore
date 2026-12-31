@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.local
+*.log
+__pycache__/
+validation/private/
+data/*.csv
+*.aux
+*.out
+*.toc
+.env*
+.DS_Store

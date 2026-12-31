@@ -1,0 +1,29 @@
+\documentclass[a4paper,12pt,oneside]{report}
+\input{config}
+\begin{document}
+\input{cover}
+\pagenumbering{roman}
+\chapter*{Abstract}
+\draftnote{Team}{Write this last. State the question, shared test design, strongest comparison and most important limitation in 150--200 words.}
+\clearpage
+\begingroup
+\makeatletter
+\phantomsection
+{\huge\bfseries Contents\par}\vspace{10pt}
+\small\linespread{0.96}\selectfont
+\let\oldchapterentry\l@chapter
+\renewcommand{\l@chapter}[2]{\vspace{-4pt}\oldchapterentry{#1}{#2}}
+\@starttoc{toc}
+\makeatother
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/01-introduction}
+\input{chapters/02-background}
+\input{chapters/03-preprocessing}
+\input{chapters/04-methodology}
+\input{chapters/05-models}
+\input{chapters/06-comparison}
+\input{chapters/07-conclusion}
+\input{chapters/08-appendices}
+\end{document}

@@ -1,0 +1,42 @@
+/* All choreography follows the visual duration in FlowMotion.tsx. */
+@media(prefers-reduced-motion:no-preference){
+  [data-phase=moving] .packet{
+    opacity:1;
+    animation:route-packet calc(var(--flight)*.38) ease-in-out both;
+  }
+  [data-phase=moving] .branches span{
+    animation:receive calc(var(--flight)*.23) ease-out calc(var(--flight)*.32) both;
+  }
+  [data-phase=moving] .model-graph line{
+    stroke:var(--trace);
+    stroke-width:1.65;
+    stroke-dasharray:1;
+    animation:transmit calc(var(--flight)*.16) ease-out calc(var(--flight)*(.34 + var(--stage)*.46)) both;
+  }
+  [data-phase=moving] .model-graph circle{
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:activate calc(var(--flight)*.2) ease-out calc(var(--flight)*(.32 + var(--stage)*.46)) both;
+  }
+  [data-phase=moving] .lane{animation:process-flow calc(var(--flight)*.66) ease-out calc(var(--flight)*.34) both}
+  [data-phase=waiting] .model-graph{animation:waiting 1s ease-in-out infinite alternate}
+  .running-icon{animation:turn .8s linear infinite}
+  .decision,.truth{animation:reveal .36s var(--ease)}
+  @media(max-width:700px){
+    [data-phase=moving] .branches:before{animation:receive calc(var(--flight)*.33) ease-out}
+    [data-phase=moving] .lane{position:relative}
+    [data-phase=moving] .lane::before{
+      content:'';position:absolute;inset:0 auto auto 0;background:var(--trace);height:3px;width:100%;
+      transform-origin:left;animation:feed-mobile calc(var(--flight)*.34) ease-in-out both
+    }
+  }
+}
+@keyframes route-packet{from{stroke-dashoffset:10}to{stroke-dashoffset:-102}}
+@keyframes receive{50%{box-shadow:0 0 0 7px #7de1ab45;background:var(--trace)}}
+@keyframes transmit{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@keyframes activate{0%,100%{transform:scale(1)}45%{transform:scale(1.42);fill:#45dc98;stroke:#047d4f}}
+@keyframes process-flow{0%,90%{border-color:#69c89d;background:#f5fff9}}
+@keyframes waiting{to{opacity:.5}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes reveal{from{opacity:0;transform:translateY(6px)}}
+@keyframes feed-mobile{from{transform:scaleX(0)}to{transform:scaleX(1)}}

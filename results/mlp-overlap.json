@@ -1,0 +1,27 @@
+{
+  "train/val": {
+    "shared_vectors": 27,
+    "affected_rows_in_second": 28
+  },
+  "train/test": {
+    "shared_vectors": 39,
+    "affected_rows_in_second": 44
+  },
+  "train/zeroday": {
+    "shared_vectors": 0,
+    "affected_rows_in_second": 0
+  },
+  "val/test": {
+    "shared_vectors": 16,
+    "affected_rows_in_second": 16
+  },
+  "val/zeroday": {
+    "shared_vectors": 0,
+    "affected_rows_in_second": 0
+  },
+  "test/zeroday": {
+    "shared_vectors": 0,
+    "affected_rows_in_second": 0
+  },
+  "test_exclusions": 56
+}

@@ -1,0 +1,888 @@
+y_bin,y_label
+1,Heartbleed
+1,Heartbleed
+1,Heartbleed
+1,Heartbleed
+1,Heartbleed
+1,Heartbleed
+1,Heartbleed
+1,Heartbleed
+1,Heartbleed
+1,Heartbleed
+1,Heartbleed
+1,Web Attack - Brute Force
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Infiltration
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Web Attack - XSS
+1,Web Attack - SQL Injection
+1,Web Attack - Brute Force
+1,Web Attack - SQL Injection
+1,Web Attack - Brute Force
+1,Infiltration
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Web Attack - XSS
+1,Infiltration
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - SQL Injection
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Web Attack - SQL Injection
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Infiltration
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - SQL Injection
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - SQL Injection
+1,Web Attack - SQL Injection
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - SQL Injection
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Infiltration
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - SQL Injection
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - SQL Injection
+1,Web Attack - Brute Force
+1,Web Attack - SQL Injection
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - SQL Injection
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Infiltration
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - SQL Injection
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - XSS
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Web Attack - Brute Force
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet
+1,Botnet

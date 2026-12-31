@@ -1,0 +1,11 @@
+,BENIGN,DDoS,DoS GoldenEye,DoS Hulk,DoS Slowhttptest,DoS Slowloris,FTP-Patator,Infiltration - Portscan,Portscan,SSH-Patator
+BENIGN,226304,0,4,0,0,3,0,4,2,5
+DDoS,0,13469,0,0,0,0,0,0,0,0
+DoS GoldenEye,0,0,1070,0,2,0,0,0,0,0
+DoS Hulk,0,0,0,22756,0,0,0,0,0,0
+DoS Slowhttptest,2,0,0,0,248,0,0,0,0,0
+DoS Slowloris,0,0,0,0,0,575,0,0,0,0
+FTP-Patator,1,0,0,0,0,0,545,0,0,0
+Infiltration - Portscan,10,0,0,0,0,0,0,5985,1,0
+Portscan,4,0,0,0,0,0,0,0,19896,0
+SSH-Patator,1,0,0,0,0,0,0,0,0,433

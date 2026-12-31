@@ -1,0 +1,51 @@
+\chapter{Comparison and discussion}
+% Fill manually once all four contributions are ready. Never treat missing results as zeros.
+\section{Known-class detection}
+\begin{table}[htbp]\centering\small
+\caption{Binary detection on the common test. Dashes indicate pending results.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Metric & XGBoost & MLP & Autoencoder & GAN\\\midrule
+Recall (\%) & 99.9719 & -- & -- & --\\
+False positive rate (\%) & 0.00176 & -- & -- & --\\
+PR-AUC & 0.99999968 & -- & -- & --\\
+Precision (\%) & 99.9930 & -- & -- & --\\
+F1 (\%) & 99.9824 & -- & -- & --\\
+F2 (\%) & 99.9761 & -- & -- & --\\
+ROC-AUC & 0.99999992 & -- & -- & --\\
+Accuracy (\%) & 99.9930 & -- & -- & --\\\bottomrule
+\end{tabular}\end{table}
+\draftnote{Team}{Compare missed attacks and false alarms at the reported thresholds. Check that PR-AUC uses the same calculation.}
+\section{Detection by family and withheld attacks}
+% Add binary recall by true attack type if available. Do not substitute multiclass recall.
+\begin{table}[htbp]\centering\small
+\caption{Withheld attacks detected out of the total for each family.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Family & XGBoost & MLP & Autoencoder & GAN\\\midrule
+Botnet & 0/736 & -- & -- & --\\
+Web brute force & 0/73 & -- & -- & --\\
+Infiltration & 0/36 & -- & -- & --\\
+Web XSS & 0/18 & -- & -- & --\\
+Web SQL injection & 0/13 & -- & -- & --\\
+Heartbleed & 0/11 & -- & -- & --\\\midrule
+Total & 0/887 & -- & -- & --\\\bottomrule
+\end{tabular}\end{table}
+\draftnote{Team}{Discuss the family counts and how Botnet affects the overall result.}
+\clearpage
+\section{Multiclass identification}
+% Remove the MLP column if no equivalent run exists. Keep XGBoost as a separate analysis.
+\begin{table}[htbp]\centering
+\caption{Identification of ten known classes. The MLP column applies only to a matching multiclass experiment.}
+\begin{tabular}{@{}lrr@{}}\toprule
+Metric (\%) & XGBoost & MLP\\\midrule
+Macro F1 & 99.9222 & --\\
+Macro recall & 99.9046 & --\\
+Macro precision & 99.9398 & --\\
+Weighted F1 & 99.9947 & --\\
+Accuracy & 99.9947 & --\\\bottomrule
+\end{tabular}\end{table}
+\draftnote{Team}{Compare recall for small classes and identify common label confusions.}
+\section{Computational cost and deployment}
+% Give actual hardware, training duration and inference batch sizes where available.
+\draftnote{Team}{Distinguish measured times from estimates. Discuss different training budgets and label requirements.}
+\section{Limitations}
+\draftnote{Team}{Discuss the shared labeling policy, possible incident overlap, threshold choices and the limits of testing on one dataset.}

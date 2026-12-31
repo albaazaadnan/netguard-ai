@@ -1,0 +1,117 @@
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+button:disabled{opacity:.45;cursor:default}
+svg{width:17px;height:17px;flex:none}
+main:focus{outline:none}
+.study{min-height:100svh}
+.study dl,.study dd{margin:0}
+.study ::selection{background:var(--selection);color:var(--ink)}
+.study .wrap{width:min(1160px,86%);margin-inline:auto}
+.study button{background:none;border:0;color:inherit;padding:0;border-radius:6px;min-height:44px;transition:color .15s,background .15s}
+.study :is(button,a,select):focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.study section{scroll-margin-top:var(--bar);outline:none}
+.study .mast{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.mast .wrap,.study footer,.study figcaption,.score>div:first-child{display:flex;align-items:center;justify-content:space-between}
+.mast .wrap{height:var(--bar);gap:16px}
+.mast nav{display:flex;align-items:center;gap:clamp(18px,2.5vw,38px);color:#444a46}
+.study button:hover{color:var(--green)}
+.study .wordmark{font:700 22px Manrope,sans-serif;letter-spacing:-.04em}
+.wordmark svg{width:30px;height:30px;color:var(--green)}
+.study .launch,.study .explore{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 14px Inter,sans-serif;background:var(--green);color:#fafcfb;padding:0 17px;height:40px;border-radius:9px;transition:background .15s,transform .15s}
+.study .launch:hover,.study .explore:hover{background:var(--hover);color:white}
+.study .launch:active,.study .explore:active{transform:scale(.97)}
+.study .toggle{display:none}
+.study :is(h1,h2,h3){font-family:Manrope,sans-serif;letter-spacing:-.04em;font-weight:550}
+.study h1{font-size:clamp(32px,4.58vw,64px);line-height:1.1}
+.study em{color:var(--green);font-style:normal}
+.study p{font:inherit;color:var(--muted);text-wrap:pretty}
+.study strong{font-weight:550;color:var(--ink)}
+.study h2{font-size:clamp(32px,3vw,43px);line-height:1.16;text-wrap:balance}
+.study h3{font-size:23px;font-weight:600;line-height:1.3;letter-spacing:-.03em}
+.chapterNo{display:block;font:500 14px var(--mono);color:var(--green);margin-bottom:18px}
+.study h2+p,.study p+p{margin-top:18px}
+.study h3+p{margin-top:9px}
+.study figure{margin:0}
+.study figcaption{font-weight:550;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.study footer{color:var(--muted);font:450 14px Inter,sans-serif;padding:18px 0;border-top:1px solid var(--line);gap:14px;text-align:left}
+.study footer button{white-space:nowrap}
+@keyframes settle{from{transform:translateY(12px);opacity:.35}}
+@keyframes grow{from{transform:scaleX(.04)}}
+.mast nav button{font-size:14px;font-weight:500}
+.arena .wordmark,.study-link,.arena-title a {
+  display:inline-flex;align-items:center;gap:9px;
+}
+.arena .mast a:not(.wordmark),.arena-title a{font-size:14px;font-weight:500;color:#48504b}
+.arena .mast a:hover,.arena .mast nav a[aria-current],.arena .arena-title a{color:var(--green)}
+.arena .mast nav a{display:flex;align-items:center;height:var(--bar);position:relative}
+.arena .mast nav a[aria-current]::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:currentColor}
+.arena-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:clamp(34px,6vh,70px) 0 30px}
+.arena-title a:hover{text-decoration:underline;text-underline-offset:4px}
+.arena h1{font-size:clamp(36px,3.6vw,48px)}
+.arena-title p{margin-top:10px}
+
+@media(min-width:1101px) and (max-height:820px){
+  .arena-title{margin:26px 0 20px}
+}
+@media(max-width:1100px){.mast nav{gap:15px}}
+@media(max-width:960px){
+  .study .wrap{width:90%}
+  .arena-title{display:block}
+  .arena-title a{margin-top:8px}
+  .arena .mast nav a,.arena .mast .study-link,.mast nav button{font-size:13px}
+  .mast nav{gap:12px}
+}
+@media(max-width:900px){
+  .study .toggle{display:inline-flex;width:44px;order:2}
+  .study .toggle svg{width:22px;height:22px}
+  .mast nav{display:none}
+  .mast nav.expanded{display:grid;position:absolute;top:100%;left:0;right:0;gap:4px;padding:10px 5% 20px;background:var(--paper);border-bottom:1px solid var(--line);max-height:calc(100svh - var(--bar));overflow:auto}
+  .mast nav button{justify-content:start}
+  .arena .mast nav a,.mast nav button{height:44px;font-size:15px}
+  .mast .launch,.mast .study-link{margin-left:auto}
+  .mast .wrap{gap:10px}
+}
+@media(max-width:700px){
+  .study .wordmark{font-size:19px;gap:6px}
+  .wordmark svg{width:26px;height:26px}
+  .study .mast .launch{font-size:13px;height:38px;padding:0 12px;gap:5px}
+  .study footer,.study footer button{font-size:12px}
+  .arena-title{margin:24px 0 20px}
+  .arena-title p{font-size:15px}
+}
+@media(max-width:435px){
+  .mast .wrap{gap:4px}
+  .arena .mast .study-link{font-size:12px;gap:4px}
+}
+@media(max-width:360px){
+  .study .mast .launch svg{display:none}
+  .study .wordmark{font-size:17px}
+}
+.mast-actions,.mast .repository{display:flex;align-items:center;gap:16px}
+.mast .repository{justify-content:center;min-height:40px;min-width:32px}
+.mast .repository svg{width:21px;height:21px}
+.study .mast .repository:hover{color:var(--green)}
+.study .evaluation-note{display:inline-flex;gap:4px;align-items:center;vertical-align:middle;color:var(--green);font:500 12px/1.5 Inter,sans-serif;letter-spacing:0}
+.study .evaluation-note svg{width:14px;height:14px}
+.study .evaluation-note:hover{text-decoration:underline}
+.score .evaluation-note{margin-left:8px}
+.decision .evaluation-note{margin-top:10px}
+@media(max-width:900px){
+  .mast-actions{margin-left:auto;gap:10px}
+  .study .mast .wrap{gap:6px}
+}
+@media(max-width:440px){
+  .mast-actions{gap:3px}
+  .study .mast .wrap{gap:2px}
+  .study .mast .launch{padding-inline:8px}
+  .study .mast .launch svg,.study .mast .study-link svg{display:none}
+  .mast .repository svg{width:18px;height:18px}
+}
+@media(max-width:360px){
+  .study .wordmark{gap:3px;font-size:16px}
+  .study .mast .launch,.arena .mast .study-link{font-size:11px}
+  .study .toggle{width:34px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

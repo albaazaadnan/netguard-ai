@@ -1,0 +1,27 @@
+{
+    "input_dim": 86,
+    "hidden_layers": [
+        128,
+        64
+    ],
+    "output_dim": 10,
+    "classes": [
+        "BENIGN",
+        "DDoS",
+        "DoS GoldenEye",
+        "DoS Hulk",
+        "DoS Slowhttptest",
+        "DoS Slowloris",
+        "FTP-Patator",
+        "Infiltration - Portscan",
+        "Portscan",
+        "SSH-Patator"
+    ],
+    "data_version": "log_standard",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 1024,
+    "epochs": 50,
+    "seed": 42,
+    "checkpoint": "final_epoch"
+}
