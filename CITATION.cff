@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use NetGuard AI in your research, please cite this software."
 type: software
+version: "2.1.0"
 title: "NetGuard AI"
 authors:
   - given-names: "Adnan"

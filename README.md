@@ -1,6 +1,6 @@
 # NetGuard AI
 
-[Open the app](https://albaazaadnan.github.io/netguard-ai/) · [v1.1.0](https://github.com/albaazaadnan/netguard-ai/releases/tag/v1.1.0)
+[Open the app](https://albaazaadnan.github.io/netguard-ai/) · [v2.1.0](https://github.com/albaazaadnan/netguard-ai/releases/tag/v2.1.0)
 
 An interactive network intrusion detection study from ENSA Tétouan. We compare binary decisions on familiar traffic and six rare attack families, then examine how well two separate classifiers identify ten traffic classes.
 
