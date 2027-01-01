@@ -34,6 +34,7 @@ const packages=['react','react-dom','scheduler','lucide-react',
   '@fontsource-variable/inter','@fontsource-variable/manrope','@fontsource-variable/source-code-pro']
 const notices=packages.map(name=>name+'\n\n'+readFileSync(resolve('node_modules',name,'LICENSE'),'utf8'))
 const mit=readFileSync(resolve('node_modules/react/LICENSE'),'utf8')
+notices.unshift('NetGuard AI · Original application code only\n\n'+readFileSync(resolve('../LICENSE'),'utf8'))
 notices.push('ONNX Runtime Web\n'+mit.replace(/^Copyright.*$/m,'Copyright (c) Microsoft Corporation. All rights reserved.'))
 notices.push('Map data · Natural Earth 1:50m land polygons · https://www.naturalearthdata.com/')
 writeFileSync(resolve(dist,'notices.txt'),notices.join('\n\n'))

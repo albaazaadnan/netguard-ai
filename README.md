@@ -46,3 +46,11 @@ Ayoub El-Moujahid · Autoencoder
 Mohamed Errahmouni · GAN  
 
 Supervised by Dr. Anass Belcaid.
+
+## License and citation
+
+The [MIT License](LICENSE) covers the team's original software, including the web application, validation scripts and code in the notebooks.
+
+This license excludes datasets, trained models, fitted preprocessing artifacts, evaluation data, reports and media. Third-party software, fonts and map data retain their own terms. See [third-party notices](THIRD_PARTY_NOTICES.txt).
+
+If you use NetGuard AI in your research, please cite the four authors listed in [CITATION.cff](CITATION.cff).
