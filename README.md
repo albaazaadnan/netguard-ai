@@ -24,9 +24,9 @@ Open the local URL printed by Vite. Model Arena runs one flow at a time. Zero-Da
 | [web](web/) | React and TypeScript source, styles, animations, and Chrome tests |
 | [models/browser](models/browser/) | Four inference models, WebAssembly runtime and prepared inputs for 61 Arena examples and 887 family evaluations |
 | [data](data/) | Aligned held-out features, labels, metadata, split fingerprints and original CSV checksums |
-| [notebooks](notebooks/) | Shared preprocessing, XGBoost, MLP, Autoencoder and GAN preprocessing notebooks with outputs removed |
-| [models/checkpoints](models/checkpoints/) | Saved research weights, MLP preprocessing and ten-class validation evidence |
-| [results](results/) | Aggregate evaluation evidence, browser agreement and XGBoost reports |
+| [notebooks](notebooks/) | Shared preprocessing, XGBoost, MLP, Autoencoder and [GAN preprocessing and training notebooks](notebooks/gan/) with outputs removed |
+| [models/checkpoints](models/checkpoints/) | Saved research weights, [GAN scaler and threshold](models/checkpoints/gan/), MLP preprocessing and ten-class validation evidence |
+| [results](results/) | Aggregate evaluation evidence, [GAN training history and scores](results/gan/), browser agreement and XGBoost reports |
 | [validation](validation/) | Split reconstruction, GAN replay and multiclass verification |
 | [report](report/) | LaTeX source for the [draft project report](web/public/project-report-draft.pdf) |
 

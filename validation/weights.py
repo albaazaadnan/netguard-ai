@@ -23,7 +23,8 @@ HASHES = {
 
 
 def checked(name):
-    path = (OUT/'drive' if name.startswith('gan/') else DRIVE)/name
+    base = ROOT/'results' if name in ('gan/binary_scores.npz','gan/zeroday_scores.npy') else DRIVE
+    path = base/name
     if digest(path)!=HASHES[name]:
         raise ValueError('Unexpected artifact: '+name)
     return path

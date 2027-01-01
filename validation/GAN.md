@@ -10,10 +10,9 @@ The GAN flagged 27,624 of 56,967 known attacks and 2,337 of 227,708 benign flows
 
 ## Local replay
 
-The browser tests use the packaged model and a separate reference fixture. For a full replay, run the [dataset preparation and split](../data/README.md) first. Install the web dependencies with `npm ci` in web and use Chrome. Place the following files in `validation/private/drive/gan/` from the same run.
+The browser tests use the packaged model and a separate reference fixture. For a full replay, run the [dataset preparation and split](../data/README.md) first. Install the web dependencies with `npm ci` in web and use Chrome.
 
-- From models, copy `gan.pt`, `scaler.joblib` and `threshold.json`.
-- From results, copy `binary_scores.npz` and `zeroday_scores.npy`.
+The replay reads the [checkpoint, scaler and threshold](../models/checkpoints/gan/) and [original scores, metrics and training history](../results/gan/) from this checkout. The [training notebook](../notebooks/gan/GAN.ipynb) uses the global features and fits its own scaler. Its original save cell writes `nvidia_gan.pt`, while its load cell expects the shared filename `gan.pt`. Use the latter name when reloading a new run.
 
 From validation, with Python assertions enabled, run
 
