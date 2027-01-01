@@ -25,11 +25,12 @@ function Trace({path}:{path:string}){
 export function Branches(){
   return <div className="branches" aria-hidden="true">
     <svg viewBox="0 0 900 88" preserveAspectRatio="none">
-      <Trace path="M450 0 V12 Q450 37 420 37 H180 Q150 37 150 64 V88"/>
-      <Trace path="M450 0 V88"/>
-      <Trace path="M450 0 V12 Q450 37 480 37 H720 Q750 37 750 64 V88"/>
+      {[112.5,337.5,562.5,787.5].map(x=>{
+        const bend=x<450?-30:30
+        return <Trace key={x} path={`M450 0 V12 Q450 37 ${450+bend} 37 H${x-bend} Q${x} 37 ${x} 64 V88`}/>
+      })}
     </svg>
-    <span/><span/><span/>
+    <span/><span/><span/><span/>
   </div>
 }
 
@@ -37,7 +38,8 @@ export function Branches(){
 const diagrams=[
   [[0],[-44,44],[-66,-22,22,66],[-77,-55,-33,-11,11,33,55,77]],
   [[-60,-20,20,60],[-80,-48,-16,16,48,80],[-80,-48,-16,16,48,80],[-42,0,42],[0]],
-  [[-80,-48,-16,16,48,80],[-54,-18,18,54],[-18,18],[-54,-18,18,54],[-80,-48,-16,16,48,80]]
+  [[-80,-48,-16,16,48,80],[-54,-18,18,54],[-18,18],[-54,-18,18,54],[-80,-48,-16,16,48,80]],
+  [[-60,-20,20,60],[-80,-48,-16,16,48,80],...Array.from({length:4},()=>[-54,-18,18,54]),[0]]
 ]
 
 export function ModelDiagram({model}:{model:number}){

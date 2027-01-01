@@ -60,7 +60,7 @@ test('all public pages, keyboard controls and live inference at a repository sub
     await fits()
     assert.equal(await page.locator('.decision,.truth').count(),0)
     await click('Run in browser')
-    await page.getByText('1 of 13 detected').waitFor()
+    await page.getByRole('region',{name:'GAN'}).getByText('1 of 13 detected').waitFor()
     await fits()
     await family.selectOption('Infiltration')
     assert.equal(await page.locator('.decision,.truth').count(),0)

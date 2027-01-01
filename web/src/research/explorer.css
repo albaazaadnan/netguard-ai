@@ -51,7 +51,7 @@
 .partition-list span,.model-facts dt{color:var(--muted)}
 .partition-list span:last-child{color:var(--ink);font-size:16px}
 .paper-figure .caption{margin-bottom:0}
-.model-switch{display:inline-flex;margin-top:22px;gap:4px;border-radius:10px;background:#f4f6f5;padding:4px;border:1px solid var(--line)}
+.model-switch{display:inline-flex;flex-wrap:wrap;margin-top:22px;gap:4px;border-radius:10px;background:#f4f6f5;padding:4px;border:1px solid var(--line)}
 .model-switch button{min-height:36px;font-size:14px;padding-inline:18px;color:var(--muted)}
 .model-switch button[aria-pressed=true]{color:var(--green);background:white;box-shadow:0 1px 4px #10271b1a}
 .model-switch+.paper-figure{margin-top:14px}

@@ -15,22 +15,22 @@ npm run check
 npm run preview
 ~~~
 
-Open the local URL printed by Vite. Model Arena runs one flow at a time. Zero-Day Lab evaluates a whole family. Both load XGBoost and the two neural networks only after **Run in browser**. The app uses local JavaScript and ONNX Runtime Web. The browser needs no API key or inference server.
+Open the local URL printed by Vite. Model Arena runs one flow at a time. Zero-Day Lab evaluates a whole family. Both load XGBoost, MLP, Autoencoder and the GAN discriminator only after **Run in browser**. The app uses local JavaScript and ONNX Runtime Web. The browser needs no API key or inference server.
 
 ## Explore the project
 
 | Folder | Contents |
 | --- | --- |
 | [web](web/) | React and TypeScript source, styles, animations, and Chrome tests |
-| [models/browser](models/browser/) | Three inference models, WebAssembly runtime and prepared inputs for 44 Arena examples and 887 family evaluations |
+| [models/browser](models/browser/) | Four inference models, WebAssembly runtime and prepared inputs for 61 Arena examples and 887 family evaluations |
 | [data](data/) | Aligned held-out features, labels, metadata, split fingerprints and original CSV checksums |
 | [notebooks](notebooks/) | Shared preprocessing, XGBoost, MLP, Autoencoder and GAN preprocessing notebooks with outputs removed |
 | [models/checkpoints](models/checkpoints/) | Saved research weights, MLP preprocessing and ten-class validation evidence |
 | [results](results/) | Aggregate evaluation evidence, browser agreement and XGBoost reports |
-| [validation](validation/) | Split reconstruction and multiclass verification |
+| [validation](validation/) | Split reconstruction, GAN replay and multiclass verification |
 | [report](report/) | LaTeX source for the [draft project report](web/public/project-report-draft.pdf) |
 
-The GAN is still in development. Historical notebooks retain their original paths and training settings. Review paths before running them in a separate working copy. The web build does not run any notebooks. Only the generated web/dist folder belongs on Pages. The test fixture with Python reference scores stays outside the web bundle.
+The GAN uses the [saved discriminator and threshold](validation/GAN.md) from run `20261226_154530_661184`. Historical notebooks retain their original paths and training settings. Review paths before running them in a separate working copy. The web build does not run any notebooks. Only the generated web/dist folder belongs on Pages. The test fixture with Python reference scores stays outside the web bundle.
 
 ## Reading the results
 

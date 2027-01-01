@@ -11,7 +11,8 @@ import './view.css'
 const intros=[
   'Combines decisions from many trees to estimate the probability of an attack.',
   'Looks for patterns across 86 inputs using a trained neural network.',
-  'Rebuilds the flow and checks how much differs from the original.'
+  'Rebuilds the flow and checks how much differs from the original.',
+  'Checks how closely the flow resembles the benign traffic learned by the discriminator.'
 ]
 
 type Controls={index:number,busy:boolean,select:(i:number)=>void,shuffle:()=>void}
@@ -31,7 +32,7 @@ export function Lab<T>({family=false,description,size,initial,evaluate,controls,
   const motion=useFlowMotion()
   const busy=motion.moving||state.phase==='running'
   const done=!busy&&state.phase==='complete'
-  const status=busy?'Running three models…':state.phase==='error'?'Run failed':done?'Computed in browser':'Ready'
+  const status=busy?'Running four models…':state.phase==='error'?'Run failed':done?'Computed in browser':'Ready'
   return <div className={family?'study arena zero-day':'study arena'}>
     <AppHeader active={family?'zero-day':'arena'}/>
     <main className="wrap" tabIndex={-1}>
@@ -69,7 +70,7 @@ export function Lab<T>({family=false,description,size,initial,evaluate,controls,
       </div>
       <div className="arena-notes">
         <Info/>
-        <p>All three models run in your browser. The first run downloads about 12 MB of model and runtime files.
+        <p>All four models run in your browser. The first run downloads about 13 MB of model and runtime files.
         {' '}{family?'Training included 4,295 related attempts labeled benign.':'Examples illustrate individual decisions.'}</p>
       </div>
     </main>

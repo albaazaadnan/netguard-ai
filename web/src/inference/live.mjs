@@ -13,7 +13,7 @@ export async function loadLab() {
   const xgb=createBinaryPredictor(trees,rows.features)
   ort.env.wasm.numThreads=1
   const session=name=>ort.InferenceSession.create(dir+name+'.onnx',{executionProviders:['wasm']})
-  const [mlp,ae]=await Promise.all([session('mlp'),session('ae')])
+  const [mlp,ae,gan]=await Promise.all([session('mlp'),session('ae'),session('gan')])
   async function score(model,x,n){
     const input=new ort.Tensor('float32',x,[n,x.length/n])
     return (await model.run({input})).score.data
@@ -24,9 +24,9 @@ export async function loadLab() {
     if(tree.length!==width*n||network.length!==86*n||encoder.length!==83*n||
        !network.every(Number.isFinite)||!encoder.every(Number.isFinite))throw Error('Invalid batch')
     const probabilities=Array.from({length:n},(_,i)=>xgb(tree.subarray(i*width,(i+1)*width)).probability)
-    const [mlpScores,aeScores]=await Promise.all([score(mlp,network,n),score(ae,encoder,n)])
-    if(mlpScores.length!==n||aeScores.length!==n)throw Error('Incomplete batch')
-    return probabilities.map((p,i)=>[p,mlpScores[i],aeScores[i]])
+    const [mlpScores,aeScores,ganScores]=await Promise.all([score(mlp,network,n),score(ae,encoder,n),score(gan,tree,n)])
+    if(mlpScores.length!==n||aeScores.length!==n||ganScores.length!==n)throw Error('Incomplete batch')
+    return probabilities.map((p,i)=>[p,mlpScores[i],aeScores[i],ganScores[i]])
   }
   return {
     async flow(index){return {...rows.labels[index],scores:(await predict(rows.examples[index],1))[0]}},

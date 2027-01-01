@@ -12,7 +12,8 @@ const days=[['Mon',371624],['Tue',322078],['Wed',496641],['Thu',362076],['Fri',5
 const detectors=[
   ['XGBoost','Decision trees check features such as packet size and timing. Their combined score determines whether to raise an alert.'],
   ['MLP','A neural network learns patterns from labeled examples of normal traffic and attacks.'],
-  ['Autoencoder','A network trained on benign flows tries to reconstruct each input. A large reconstruction error triggers an alert.']
+  ['Autoencoder','A network trained on benign flows tries to reconstruct each input. A large reconstruction error triggers an alert.'],
+  ['GAN','A discriminator learns to distinguish benign flows from generated examples. It flags flows that look unlike real benign traffic.']
 ]
 const total=reported.withheld.attacks
 const hits=detectors.map((_,i)=>results.held.reduce((sum,row)=>sum+row.hits[i],0))
@@ -25,7 +26,7 @@ function jump(id:string){
 
 // Small conceptual diagrams, not the literal number of neurons or trees.
 function Diagram({index}:{index:number}){
-  const sizes=[[1,2,4,8],[4,6,6,3,1],[6,4,2,4,6]][index]
+  const sizes=[[1,2,4,8],[4,6,6,3,1],[6,4,2,4,6],[4,6,4,4,4,4,1]][index]
   const layers=sizes.map((n,i)=>Array.from({length:n},(_,j)=>({
     x:20+i*220/(sizes.length-1),y:72+(j-(n-1)/2)*(index===0?15:21)
   })))
@@ -91,7 +92,7 @@ export function Landing(){
       <section className="wrap hero" id="intro" tabIndex={-1}>
         <div className="lead">
           <h1>Can AI achieve<br/><em>{accuracy} accuracy</em><br/>and still miss every<br/>unseen attack?</h1>
-          <p>We tested three intrusion detectors on familiar traffic and six rare attack families withheld from the study’s training split.</p>
+          <p>We tested four intrusion detectors on familiar traffic and six rare attack families withheld from the study’s training split.</p>
           <button className="explore" onClick={()=>jump('Dataset')}>Explore the study <ArrowDown/></button>
         </div>
         <Signal/>
@@ -121,7 +122,7 @@ export function Landing(){
       </section>
       <section className="chapter" id="Models" tabIndex={-1}>
         <div className="wrap"><span className="chapterNo">03 / Models</span>
-          <h2>Three ways to spot an attack</h2>
+          <h2>Four ways to spot an attack</h2>
           <div className="diagrams">{detectors.map(([name,intro],i)=><div key={name}>
             <Diagram index={i}/><h3>{name}</h3><p>{intro}</p>
           </div>)}</div>
@@ -132,7 +133,7 @@ export function Landing(){
           <div><span className="chapterNo">04 / Results</span>
             <h2>What {accuracy} missed</h2>
             <p>XGBoost classified {accuracy} of familiar test flows correctly. On the separate set of {total} unseen attacks, <strong>both XGBoost and the MLP missed every one.</strong></p>
-            <p>The Autoencoder flagged {hits[2]}. It also raised more false alarms on familiar traffic.</p>
+            <p>The GAN flagged {hits[3]} and the Autoencoder flagged {hits[2]}. Both raised more false alarms on familiar traffic.</p>
           </div>
           <FamilyChart/>
         </div>

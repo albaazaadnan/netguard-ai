@@ -10,6 +10,12 @@ from ae_inputs import AE_FIELDS
 
 DRIVE = ROOT/'models/checkpoints' if (ROOT/'models/checkpoints').is_dir() else OUT/'drive'
 HASHES = {
+    'gan/binary_scores.npz':'0504fe4c6c58a7114b8449fc0dba3e4de614b6f84dd98502ece9115dfa2b290c',
+    'gan/gan.pt':'d43f629f80eea3eaff837167b633ead7611e88394907c940aabebbfdb27b8697',
+    'gan/scaler.joblib':'ba5493d2a24d736f5b3f1f85472b6e8a80c981c77d69a14ab018b3b38b8ade54',
+    'gan/threshold.json':'2b083d4be564f6640ae099ca905db547fb1cd13e45195abc2ee2bd61e1c804c8',
+    'gan/zeroday_scores.npy':'95a8b2f740a33442031144c77104e2d73308a3739aa0627bd8ff5e98ccc11305',
+
     'model.pt':'a2b329e9c674fc1a1d51e73d46a40e7053f37a52f566184b0f104e3f0e58d9a7',
     'E2_A_log.pth':'ec7db97234fb3e51b6dec961078c8f12f1a63360dd6dccce9bcb08a72a7e29f6',
     'mlp_preprocessing.joblib':'189b447c44788faef6793eaeb7ac422b00d7ad929e0719c54374c1a8322de65d',
@@ -17,7 +23,7 @@ HASHES = {
 
 
 def checked(name):
-    path = DRIVE/name
+    path = (OUT/'drive' if name.startswith('gan/') else DRIVE)/name
     if digest(path)!=HASHES[name]:
         raise ValueError('Unexpected artifact: '+name)
     return path
@@ -32,6 +38,7 @@ class Restricted:
         if (module,name) in {
             ('sklearn.pipeline','Pipeline'),('sklearn.impute._base','SimpleImputer'),
             ('sklearn.preprocessing._data','StandardScaler'),
+            ('sklearn.preprocessing._data','MinMaxScaler'),
             ('sklearn.preprocessing._encoders','OneHotEncoder')
         }:
             return State

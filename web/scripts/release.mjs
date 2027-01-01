@@ -1,4 +1,4 @@
-// Export only the three inference models, runtime and prepared evaluation inputs.
+// Export only the four inference models, runtime and prepared evaluation inputs.
 import {existsSync,readFileSync,readdirSync,writeFileSync,statSync,mkdirSync,copyFileSync} from 'node:fs'
 import {resolve,relative,sep} from 'node:path'
 
@@ -12,12 +12,12 @@ const runtime=packaged?priv:'../validation/node_modules/onnxruntime-web/dist/'
 const summary=json('src/study-results.json')
 const arena=json(priv+'arena.json')
 const {features,examples,signature=arena.labels}=arena
-if(examples.length!==44||signature.length!==examples.length||features.length!==86)throw Error('Invalid Arena inputs')
+if(examples.length!==json('src/flows.json').length||signature.length!==examples.length||features.length!==86)throw Error('Invalid Arena inputs')
 const labels=signature.map(({label,held})=>({label,held}))
 writeFileSync(resolve(out,'arena.json'),JSON.stringify({features,examples,labels}))
-const modelFiles=['arena.json','trees.json','mlp.onnx','ae.onnx']
+const modelFiles=['arena.json','trees.json','mlp.onnx','ae.onnx','gan.onnx']
 copyFileSync(packaged?priv+'trees.json':'../../models/xgboost_global_binary.json',resolve(out,'trees.json'))
-for(const file of ['mlp.onnx','ae.onnx'])copyFileSync(priv+file,resolve(out,file))
+for(const file of ['mlp.onnx','ae.onnx','gan.onnx'])copyFileSync(priv+file,resolve(out,file))
 for(const file of ['ort.wasm.min.mjs','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm']){
   copyFileSync(runtime+file,resolve(out,file))
   modelFiles.push(file)

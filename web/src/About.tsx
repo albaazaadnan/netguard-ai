@@ -34,7 +34,7 @@ export function About(){
       <div className="arena-title">
         <div>
           <h1>About NetGuard AI</h1>
-          <p>We built NetGuard AI to study how intrusion detectors respond to unfamiliar attacks. Compare three models on the same recorded traffic and see which attacks they catch or miss.</p>
+          <p>We built NetGuard AI to study how intrusion detectors respond to unfamiliar attacks. Compare four models on the same recorded traffic and see which attacks they catch or miss.</p>
         </div>
         <a href="#research">Explore the research <ArrowRight/></a>
       </div>
@@ -54,7 +54,7 @@ export function About(){
         </ul>
         <div className="project-credit">
           <p>Supervised by <strong>Dr. Anass Belcaid</strong></p>
-          <p>The GAN is still in development. The labs currently include XGBoost, MLP and Autoencoder.</p>
+          <p>Both labs run XGBoost, MLP, Autoencoder and the GAN discriminator in your browser.</p>
         </div>
       </section>
     </main>

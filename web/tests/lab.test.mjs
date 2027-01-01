@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {chromium} from 'playwright-core'
 import {startLab} from '../lab.mjs'
-test('public three-model inference on every recorded example',async t=>{
+test('public four-model inference on every recorded example',async t=>{
   const server=await startLab(0)
   t.after(()=>server.close())
   const browser=await chromium.launch({channel:'chrome'})
@@ -16,10 +16,11 @@ test('public three-model inference on every recorded example',async t=>{
   const select=page.getByLabel('Recorded flow')
   await select.waitFor()
   const n=await select.locator('option').count()
+  assert.equal(await select.locator('option:checked').innerText(),'Flow 03 / '+n)
   assert.ok(n>=40)
   assert.equal(await page.locator('.decision,.truth').count(),0)
   assert.ok((await select.locator('option').allTextContents()).every(s=>/^Flow \d+ \/ \d+$/.test(s)))
-  await page.route('**/models/arena.json',r=>r.abort(),{times:1})
+  await page.route('**/models/gan.onnx',r=>r.abort(),{times:1})
   await page.getByRole('button',{name:'Run in browser'}).click()
   await page.getByRole('alert').waitFor()
   assert.equal(await page.locator('.decision,.truth').count(),0)
@@ -31,7 +32,7 @@ test('public three-model inference on every recorded example',async t=>{
     await page.getByRole('button',{name:'Run in browser'}).click()
     await page.getByText(/Computed in browser|Inference failed/).waitFor()
     assert.equal(await page.getByRole('alert').count(),0,'Mismatch for example '+(i+1))
-    assert.equal(await page.locator('.decision').count(),3)
+    assert.equal(await page.locator('.decision').count(),4)
     for(const v of await page.locator('.decision dl div:first-child dd').allTextContents()){
       assert.ok(!v.startsWith('-'),'Negative score '+v)
     }
@@ -86,21 +87,21 @@ test('zero-day runs verify all six families and hide partial or stale results',a
   await hidden()
   await page.emulateMedia({reducedMotion:'reduce'})
   const cases=[
-    ['Heartbleed',11,11],['Botnet',736,45],['Infiltration',36,35],
-    ['Web Attack - Brute Force',73,73],['Web Attack - SQL Injection',13,1],['Web Attack - XSS',18,18]
+    ['Heartbleed',11,11,0],['Botnet',736,45,23],['Infiltration',36,35,15],
+    ['Web Attack - Brute Force',73,73,3],['Web Attack - SQL Injection',13,1,1],['Web Attack - XSS',18,18,0]
   ]
-  for(const [label,n,ae] of cases){
+  for(const [label,n,ae,gan] of cases){
     await select.selectOption(label)
     await hidden()
     await run.click()
     await page.locator('.truth,[role=alert]').first().waitFor()
     assert.equal(await page.getByRole('alert').count(),0,label)
-    assert.deepEqual(await page.locator('.verdict').allTextContents(),[0,0,ae].map(h=>h+' of '+n+' detected'))
+    assert.deepEqual(await page.locator('.verdict').allTextContents(),[0,0,ae,gan].map(h=>h+' of '+n+' detected'))
     assert.deepEqual(await page.locator('.decision dd').allTextContents(),
-      [0,0,ae].flatMap(h=>[String(n-h),Number((100*h/n).toFixed(2))+'%']))
+      [0,0,ae,gan].flatMap(h=>[String(n-h),Number((100*h/n).toFixed(2))+'%']))
   }
   assert.equal(requests.filter(u=>u.includes('family-')).length,7)
-  for(const file of ['trees.json','mlp.onnx','ae.onnx','ort-wasm-simd-threaded.wasm'])assert.ok(requests.some(u=>u.endsWith(file)),file)
+  for(const file of ['trees.json','mlp.onnx','ae.onnx','gan.onnx','ort-wasm-simd-threaded.wasm'])assert.ok(requests.some(u=>u.endsWith(file)),file)
   await page.getByText('Try a single flow').click()
   await page.getByLabel('Recorded flow').waitFor()
   await hidden()

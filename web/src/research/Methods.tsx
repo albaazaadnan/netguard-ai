@@ -73,7 +73,7 @@ export function Preparation(){
     <Distribution/>
     <details><summary>Cleaning and feature engineering</summary>
       <p>We counted attempted attacks as benign, removed rows with nonfinite inputs and clipped negative length values to zero. When identical cleaned measurements carried different labels, we excluded the entire group.</p>
-      <p>We added an ICMP indicator and converted protocol into four binary columns. This produced 86 features for XGBoost and the MLP. The Autoencoder has its own input pipeline.</p>
+      <p>We added an ICMP indicator and converted protocol into four binary columns. This produced 86 features for XGBoost, the MLP and the GAN. The Autoencoder has its own input pipeline.</p>
     </details>
     <details><summary>How the grouped split works</summary>
       <p>StratifiedGroupKFold grouped identical inputs and aimed to preserve class balance. Five of seven folds formed the training set. A second split divided the remaining two folds into validation and test sets. Both used seed 42.</p>
@@ -88,11 +88,13 @@ const methods=[
   ['A supervised neural network','The multilayer perceptron learns combinations of flow features from labeled examples. Its final sigmoid produces an attack probability.',
     '86 features with selected log transforms and standardization','86 → 128 → 64 → 1, ReLU hidden layers','Adam, learning rate 0.001, batch size 1,024','Attack probability ≥ 0.5'],
   ['Learning normal traffic','The Autoencoder compresses a benign flow and learns to rebuild it. A large mean squared error (MSE) between the input and reconstruction triggers an alert.',
-    '83 standardized fields, including the daily record ID','83 → 128 → 64 → 32 → 16 and back to 83','Learning rate 0.001, batch size 1,024, 50 epochs','MSE > '+detectors[2].threshold.toFixed(8)+' (rounded)']
+    '83 standardized fields, including the daily record ID','83 → 128 → 64 → 32 → 16 and back to 83','Learning rate 0.001, batch size 1,024, 50 epochs','MSE > '+detectors[2].threshold.toFixed(8)+' (rounded)'],
+  ['Adversarial training','A generator creates synthetic flows. The discriminator learns to separate them from real benign flows. At inference, only the discriminator runs. We subtract its output from one to get the anomaly score.',
+    '86 features scaled with benign training minima and maxima, without clipping','86 → 256 → 128 → 128 → 128 → 128 → 1, ReLU hidden layers and sigmoid output','1,140,495 benign flows, 10 epochs, batch size 512','1 − D(x) > '+detectors[3].threshold+' (99th percentile on benign validation flows)']
 ]
 export function DetectorSelector({index,choose,multiclass=false}:{index:number,choose:(i:number)=>void,multiclass?:boolean}){
   return <div className="model-switch" role="group" aria-label="Detector">
-    {detectors.slice(0,multiclass?2:3).map(({name},i)=><button key={name} aria-pressed={i===index} onClick={()=>choose(i)}>{name}</button>)}
+    {detectors.slice(0,multiclass?2:detectors.length).map(({name},i)=><button key={name} aria-pressed={i===index} onClick={()=>choose(i)}>{name}</button>)}
   </div>
 }
 export function Models(){
@@ -100,7 +102,7 @@ export function Models(){
   const [title,intro,...spec]=methods[model]
   return <>
     <h2>How each detector decides</h2>
-    <p>Two classifiers learn from attack labels. The Autoencoder learns what benign traffic looks like and flags unusual flows.</p>
+    <p>Two classifiers learn from attack labels. The Autoencoder and GAN learn from benign traffic and flag unusual flows.</p>
     <DetectorSelector index={model} choose={choose}/>
     <div className="paper-figure" aria-live="polite">
       <div className="model-intro">
@@ -116,7 +118,7 @@ export function Models(){
 export function Limits(){
   return <>
     <h2>What the evidence supports</h2>
-    <p>All three binary detectors made the same decisions in Chrome and Python across <strong>285,562 evaluation flows per model</strong>. Agreement checks the implementation. Whether the detectors generalize depends on the data.</p>
+    <p>For each of the four binary detectors, Chrome and Python agreed across <strong>285,562 evaluation flows per model</strong>. Agreement checks the implementation. Whether the detectors generalize depends on the data.</p>
     <div className="limitations">
       <h3>Rare labels and related traffic</h3>
       <p>Training excluded six positive labels but included 4,295 related attempts as benign. Botnet accounts for 736 of the 887 held-out flows, so it heavily influences overall recall.</p>

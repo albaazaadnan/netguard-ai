@@ -6,7 +6,8 @@ import flows from '../flows.json'
 export const detectors=[
   {name:'XGBoost',measure:'Probability',threshold:.5,inclusive:false},
   {name:'MLP',measure:'Probability',threshold:.5,inclusive:true},
-  {name:'Autoencoder',measure:'Reconstruction MSE',threshold:results.aeThreshold,inclusive:false}
+  {name:'Autoencoder',measure:'Reconstruction MSE',threshold:results.aeThreshold,inclusive:false},
+  {name:'GAN',measure:'Anomaly score',threshold:results.ganThreshold,inclusive:false}
 ] as const
 
 // These fields alone are available to the selector. No class names or split hints.

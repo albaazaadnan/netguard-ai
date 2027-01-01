@@ -62,10 +62,13 @@ test('research deep links, chapters and detector controls work without private f
     await page.locator('.turn-page').getByText('Model design').click()
     await page.getByRole('button',{name:'MLP'}).click()
     await page.getByText('A supervised neural network').waitFor()
+    await page.getByRole('button',{name:'GAN'}).click()
+    await page.getByText('Adversarial training').waitFor()
+    await fits()
     if(width===320)await page.getByRole('combobox',{name:'Research chapter'}).selectOption('3')
     else await page.locator('.contents').getByText('Binary results').click()
     await page.getByText('ROC curve and decision threshold').click()
-    for(const [i,name] of ['XGBoost','MLP','Autoencoder'].entries()){
+    for(const [i,name] of ['XGBoost','MLP','Autoencoder','GAN'].entries()){
       await page.getByRole('button',{name}).click()
       await page.getByText('ROC AUC '+figures.curves[i].auc.toFixed(8)).waitFor()
       assert.equal(await page.locator('.matrix td span').count(),4)
@@ -85,6 +88,8 @@ test('research deep links, chapters and detector controls work without private f
     await page.locator('.turn-page').getByText('Held-out attacks').click()
     await page.getByRole('button',{name:'Autoencoder'}).click()
     await page.getByText('Autoencoder · 183 of 887 detected').waitFor()
+    await page.getByRole('button',{name:'GAN'}).click()
+    await page.getByText('GAN · 42 of 887 detected').waitFor()
     await fits()
     await page.locator('.turn-page').getByText('Limitations').click()
     await page.getByText('What browser parity covers').click()

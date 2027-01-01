@@ -33,8 +33,8 @@ function decision(outcome:Outcome,index:number){
 }
 
 export function Arena(){
-  return <Lab evaluate={evaluateFlow} size={choices.length} initial={1}
-    description="Choose a recorded flow and see how three models classify it."
+  return <Lab evaluate={evaluateFlow} size={choices.length} initial={2}
+    description="Choose a recorded flow and see how four models classify it."
     controls={({index,select,shuffle,busy})=>{
       const flow=choices[index]
       return <>
