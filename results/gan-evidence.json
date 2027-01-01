@@ -1,4 +1,11 @@
 {
+  "baseline": 0.005975993350148201,
+  "selection": {
+    "percentile": 95,
+    "threshold": 0.001612544059753418,
+    "f1": 0.8722291186380564,
+    "fpr": 0.049999558151660024
+  },
   "checkpoints": {
     "gan/binary_scores.npz": "0504fe4c6c58a7114b8449fc0dba3e4de614b6f84dd98502ece9115dfa2b290c",
     "gan/gan.pt": "d43f629f80eea3eaff837167b633ead7611e88394907c940aabebbfdb27b8697",
@@ -8,13 +15,23 @@
   },
   "onnx": "5afd6d20c4d928eb50ed24e5a9d395d85647e9ed4a2ba7ea4f5c76af6da2cc2a",
   "thresholds": {
-    "gan": 0.005975993350148201
+    "gan": 0.001612544059753418
   },
   "splits": {
     "test": {
       "gan": {
         "count": 284675,
         "matrix": [
+          [
+            216381,
+            11327
+          ],
+          [
+            7120,
+            49847
+          ]
+        ],
+        "baselineMatrix": [
           [
             225371,
             2337
@@ -30,7 +47,10 @@
         },
         "cpu": {
           "max_abs": 2.384185791015625e-7,
-          "changed": 0
+          "changed": 1,
+          "positions": [
+            236028
+          ]
         },
         "browser": {
           "count": 284675,
@@ -49,6 +69,16 @@
             0
           ],
           [
+            744,
+            143
+          ]
+        ],
+        "baselineMatrix": [
+          [
+            0,
+            0
+          ],
+          [
             845,
             42
           ]
@@ -59,7 +89,8 @@
         },
         "cpu": {
           "max_abs": 1.7881393432617188e-7,
-          "changed": 0
+          "changed": 0,
+          "positions": []
         },
         "browser": {
           "count": 887,

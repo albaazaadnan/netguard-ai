@@ -1,5 +1,5 @@
 import {Check,ChevronDown,ChevronLeft,ChevronRight,CircleAlert,Shuffle} from 'lucide-react'
-import {choices,detectors,evaluateFlow,type Outcome} from './arena/engine'
+import {ganBaseline,choices,detectors,evaluateFlow,type Outcome} from './arena/engine'
 import {Lab} from './arena/Lab'
 import {count} from './study'
 
@@ -27,8 +27,9 @@ function decision(outcome:Outcome,index:number){
     </span>
     <dl>
       <div><dt>{model.measure}</dt><dd>{formatScore(result.score,model.measure==='Probability')}</dd></div>
-      <div><dt>Alert threshold</dt><dd title={String(model.threshold)}>{model.inclusive?'≥':'>'} {formatScore(model.threshold)}</dd></div>
+      <div><dt>{index===3?'Optimized threshold':'Alert threshold'}</dt><dd title={String(model.threshold)}>{model.inclusive?'≥':'>'} {formatScore(model.threshold)}</dd></div>
     </dl>
+    {index===3&&<small className="gan-note">Baseline at {formatScore(ganBaseline)} · {result.score>ganBaseline?'Attack':'Normal'}</small>}
   </>
 }
 

@@ -12,7 +12,8 @@ const explanations:Record<string,string>={
   'Web Attack - XSS':'A vulnerable website lets untrusted scripts run in a visitor’s browser.'
 }
 
-function familyResult(hits:number[],model:number,index:number){
+type FamilyOutcome=Awaited<ReturnType<typeof evaluateFamily>>
+function familyResult({hits,baseline}:FamilyOutcome,model:number,index:number){
   const {n}=families[index]
   const detected=hits[model]
   const recall=detected*100/n
@@ -23,10 +24,11 @@ function familyResult(hits:number[],model:number,index:number){
       <div><dt>Missed</dt><dd>{n-detected}</dd></div>
       <div><dt>Attack recall</dt><dd>{Number(recall.toFixed(2))}%</dd></div>
     </dl>
+    {model===3&&<small className="gan-note">Optimized · Baseline detected {baseline} of {n}</small>}
   </>
 }
 
-function summary(hits:number[]){
+function summary({hits}:FamilyOutcome){
   const alerted=detectors.filter((_,i)=>hits[i]>0).map(model=>model.name)
   return <div className="truth"><strong>{alerted.length?alerted.join(', ')+' flagged this family.':'No model raised an alert.'}</strong>
     Recall is the share of attack flows detected.</div>

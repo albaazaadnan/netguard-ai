@@ -130,4 +130,5 @@
   .flow-controls button{width:36px}
 }
 
+.gan-note{display:block;margin-top:8px;color:var(--muted);font-size:12px;line-height:1.5}
 .arena .decision small{font-family:Inter,sans-serif}

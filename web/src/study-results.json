@@ -1,48 +1,54 @@
 {
+  "ganBaseline": 0.005975993350148201,
   "held": [
     {
       "label": "Botnet",
       "n": 736,
+      "baselineHits": 23,
       "hits": [
         0,
         0,
         45,
-        23
+        44
       ]
     },
     {
       "label": "Heartbleed",
       "n": 11,
+      "baselineHits": 0,
       "hits": [
         0,
         0,
         11,
-        0
+        1
       ]
     },
     {
       "label": "Infiltration",
       "n": 36,
+      "baselineHits": 15,
       "hits": [
         0,
         0,
         35,
-        15
+        23
       ]
     },
     {
       "label": "Web Attack - Brute Force",
       "n": 73,
+      "baselineHits": 3,
       "hits": [
         0,
         0,
         73,
-        3
+        73
       ]
     },
     {
       "label": "Web Attack - SQL Injection",
       "n": 13,
+      "baselineHits": 1,
       "hits": [
         0,
         0,
@@ -53,11 +59,12 @@
     {
       "label": "Web Attack - XSS",
       "n": 18,
+      "baselineHits": 0,
       "hits": [
         0,
         0,
         18,
-        0
+        1
       ]
     }
   ],
@@ -81,10 +88,10 @@
       "tp": 52299
     },
     {
-      "tn": 225318,
-      "fp": 2336,
-      "fn": 29341,
-      "tp": 27624
+      "tn": 216368,
+      "fp": 11286,
+      "fn": 7119,
+      "tp": 49846
     }
   ],
   "original": [
@@ -107,13 +114,19 @@
       "tp": 52301
     },
     {
-      "tn": 225371,
-      "fp": 2337,
-      "fn": 29343,
-      "tp": 27624
+      "tn": 216381,
+      "fp": 11327,
+      "fn": 7120,
+      "tp": 49847
     }
   ],
   "aeThreshold": 0.024739069864153862,
-  "ganThreshold": 0.005975993350148201,
+  "ganThreshold": 0.001612544059753418,
+  "baseline": {
+    "tn": 225371,
+    "fp": 2337,
+    "fn": 29343,
+    "tp": 27624
+  },
   "excluded": 56
 }

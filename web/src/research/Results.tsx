@@ -12,9 +12,19 @@ const pct=(ratio:number,digits=4)=>Number((100*ratio).toFixed(digits))+'%'
 const sum=(values:number[])=>values.reduce((a,b)=>a+b,0)
 const {curves,parts}=data
 
-function Roc({model}:{model:number}){
+function ThresholdChoice({baseline,set}:{baseline:boolean,set:(value:boolean)=>void}){
+  return <>
+    <div className="model-switch" role="group" aria-label="GAN threshold">
+      <button aria-pressed={!baseline} onClick={()=>set(false)}>Optimized</button>
+      <button aria-pressed={baseline} onClick={()=>set(true)}>Baseline</button>
+    </div>
+    <p className="caption">Alert when 1 − D(x) exceeds {(baseline?results.ganBaseline:results.ganThreshold).toPrecision(8)}. Lowering the threshold catches more attacks and increases false alarms.</p>
+  </>
+}
+
+function Roc({model,baseline}:{model:number,baseline:boolean}){
   const {auc,points}=curves[model]
-  const {tp,tn,fp,fn}=results.original[model]
+  const {tp,tn,fp,fn}=baseline?results.baseline:results.original[model]
   return <div className="roc">
     <svg viewBox="0 0 300 216" role="img" aria-label={'ROC curve for '+detectors[model].name+', area '+auc.toFixed(8)}>
       {[0,.25,.5,.75,1].map(t=><g key={t} fill="currentColor">
@@ -28,19 +38,22 @@ function Roc({model}:{model:number}){
       <text x="164" y="210" textAnchor="middle">False alarm rate</text>
     </svg>
     <div><h3>ROC AUC {auc.toFixed(8)}</h3>
-      <p>The curve shows attack recall vertically and false alarm rate horizontally as the alert threshold changes. The dot marks the saved threshold. The dashed line represents random guessing.</p>
+      <p>The curve shows attack recall vertically and false alarm rate horizontally as the alert threshold changes. The dot marks the selected threshold. The dashed line represents random guessing.</p>
       <p>Area under the curve (AUC) measures how well the model separates attacks from benign traffic across thresholds. A score of 1 means perfect separation on this test.</p>
     </div>
   </div>
 }
 export function Binary(){
+  const [compare,setCompare]=useState(false)
   const [model,choose]=useState(0)
-  const {tn,tp,fn,fp}=results.original[model]
+  const baseline=model===3&&compare
+  const {tn,tp,fn,fp}=baseline?results.baseline:results.original[model]
   const total=tn+tp+fn+fp
   return <>
     <h2>Can the model recognize familiar attacks?</h2>
     <p>The full known-class test contains <strong>{count(total)} flows</strong> across nine attack labels and benign traffic. Each detector makes one decision per flow.</p>
-    <DetectorSelector index={model} choose={choose}/>
+    <DetectorSelector index={model} choose={i=>{choose(i);setCompare(false)}}/>
+    {model===3&&<div><ThresholdChoice baseline={baseline} set={setCompare}/></div>}
     <div className="paper-figure" aria-live="polite">
       <h3>{detectors[model].name} · {model===2?<EvaluationNote/>:'Reproduced results'}</h3>
       <div className="score-stats">
@@ -56,7 +69,7 @@ export function Binary(){
       </table>
       <p className="caption">Of {count(tp+fn)} attacks, {count(fn)} went undetected. Of {count(tn+fp)} benign flows, {pct(fp/(tn+fp))} triggered a false alarm.</p>
     </div>
-    <details><summary>ROC curve and decision threshold</summary><Roc model={model}/></details>
+    <details><summary>ROC curve and decision threshold</summary><Roc model={model} baseline={baseline}/></details>
     <details><summary>How to read these metrics</summary>
       <p>Accuracy counts all correct predictions. Precision asks how often an alert is justified. Recall asks how many attacks triggered an alert. F1 is the harmonic mean of precision and recall.</p>
       <p>These full-test results include {results.excluded} inputs excluded from Model Arena because they matched training or validation examples after MLP preprocessing.</p>
@@ -116,13 +129,16 @@ export function Multiclass(){
 
 export function Held(){
   const [model,choose]=useState(0)
-  const rows=[...results.held].sort((a,b)=>b.n-a.n)
+  const [compare,setCompare]=useState(false)
+  const baseline=model===3&&compare
+  const rows=results.held.map(r=>({...r,hits:baseline?[...r.hits.slice(0,3),r.baselineHits]:r.hits})).sort((a,b)=>b.n-a.n)
   const n=parts.zeroday.count
   const hits=sum(rows.map(r=>r.hits[model]))
   return <>
     <h2>What happens with unfamiliar attacks?</h2>
     <p>We withheld six rare attack labels from the global training split. All <strong>{count(n)} test flows</strong> here are attacks, so we can measure recall. Measuring false alarms would require benign traffic too.</p>
-    <DetectorSelector index={model} choose={choose}/>
+    <DetectorSelector index={model} choose={i=>{choose(i);setCompare(false)}}/>
+    {model===3&&<div><ThresholdChoice baseline={baseline} set={setCompare}/></div>}
     <div className="paper-figure" aria-live="polite">
       <h3>{detectors[model].name} · {hits} of {n} detected {model===2&&<EvaluationNote/>}</h3>
       <p>{pct(hits/n,2)} attack recall across all six families. {n-hits} flows went undetected.</p>

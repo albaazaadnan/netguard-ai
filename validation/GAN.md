@@ -1,12 +1,22 @@
 # GAN discriminator
 
-Mohamed Errahmouni's run `20261226_154530_661184` is stored under `gan/lab` in the shared project. The browser reuses the 86 ordered XGBoost features. The ONNX graph applies the saved float32 MinMaxScaler without clipping, runs the discriminator with dropout disabled, then returns `1 − D(x)`. Only scores strictly above 0.005975993350148201 trigger an alert. This is the saved 99th percentile of benign validation scores. The notebook also explores a different threshold.
+Mohamed Errahmouni's run `20261226_154530_661184` is stored under `gan/lab` in the shared project. The browser reuses the 86 ordered XGBoost features. The ONNX graph applies the saved float32 MinMaxScaler without clipping, runs the discriminator with dropout disabled, then returns `1 − D(x)`. The website raises an alert when the score strictly exceeds 0.001612544059753418. The original `threshold.json` remains unchanged at 0.005975993350148201 for comparison.
+
+## Threshold selection
+
+Following the training notebook, we evaluated seven percentiles of benign validation scores with NumPy's higher method. Among candidates with a validation false alarm rate at or below 5%, the 95th percentile had the highest validation F1 (0.872229). The test and held-out flows played no part in choosing the cutoff. The original 99th percentile baseline used linear interpolation.
+
+| Measure | [Baseline](../results/gan-baseline.json) | [Optimized](../results/gan-evidence.json) |
+| --- | ---: | ---: |
+| Known attacks detected out of 56,967 | 27,624 | 49,847 |
+| False alarms out of 227,708 | 2,337 | 11,327 |
+| Held-out attacks detected out of 887 | 42 | 143 |
+
+The original CSV in results/gan describes the baseline. The web labs apply both thresholds to the same live scores. The Arena keeps the original 61 examples in the same order.
 
 ## Verification
 
-The [replay evidence](../results/gan-evidence.json) records file hashes, confusion matrices in benign/attack order and numerical differences. The NumPy replay, original saved predictions, ONNX CPU and Chrome WebAssembly agreed on every decision across 284,675 known-class flows and 887 held-out attacks. The largest Chrome score difference from NumPy was 0.000000716 (rounded up).
-
-The GAN flagged 27,624 of 56,967 known attacks and 2,337 of 227,708 benign flows. It detected 42 held-out attacks, including 23 Botnet, 15 Infiltration, 3 Web Attack - Brute Force and 1 Web Attack - SQL Injection. It missed all Heartbleed and XSS flows.
+NumPy, saved scores and Chrome WebAssembly agreed on all decisions across 284,675 known-class flows and 887 held-out attacks. A separate native ONNX CPU replay rounded one score at test position 236028 up by one float32 step in the sigmoid output (about 0.00000006), triggering an extra alert. The validation script checks the magnitude and count of CPU ties separately. Browser decision agreement remains mandatory.
 
 ## Local replay
 

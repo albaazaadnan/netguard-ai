@@ -30,7 +30,7 @@ Open the local URL printed by Vite. Model Arena runs one flow at a time. Zero-Da
 | [validation](validation/) | Split reconstruction, GAN replay and multiclass verification |
 | [report](report/) | LaTeX source for the [draft project report](web/public/project-report-draft.pdf) |
 
-The GAN uses the [saved discriminator and threshold](validation/GAN.md) from run `20261226_154530_661184`. Historical notebooks retain their original paths and training settings. Review paths before running them in a separate working copy. The web build does not run any notebooks. Only the generated web/dist folder belongs on Pages. The test fixture with Python reference scores stays outside the web bundle.
+The GAN uses the [saved discriminator and optimized threshold](validation/GAN.md) from run `20261226_154530_661184`. Historical notebooks retain their original paths and training settings. Review paths before running them in a separate working copy. The web build does not run any notebooks. Only the generated web/dist folder belongs on Pages. The test fixture with Python reference scores stays outside the web bundle.
 
 ## Reading the results
 

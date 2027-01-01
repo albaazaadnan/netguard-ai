@@ -3,6 +3,7 @@ import results from '../study-results.json'
 import flows from '../flows.json'
 
 
+export const ganBaseline=results.ganBaseline
 export const detectors=[
   {name:'XGBoost',measure:'Probability',threshold:.5,inclusive:false},
   {name:'MLP',measure:'Probability',threshold:.5,inclusive:true},
@@ -44,6 +45,6 @@ export async function evaluateFamily(index:number){
   if(scores.length!==n)throw Error('Incomplete family')
   const hits=detectors.map(()=>0)
   for(const row of scores)classify(row).forEach(({attack},model)=>{if(attack)hits[model]++})
-  return hits
+  return {hits,baseline:scores.filter(row=>row[3]>ganBaseline).length}
 }
 export type Outcome=Awaited<ReturnType<typeof evaluateFlow>>

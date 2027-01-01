@@ -90,7 +90,7 @@ const methods=[
   ['Learning normal traffic','The Autoencoder compresses a benign flow and learns to rebuild it. A large mean squared error (MSE) between the input and reconstruction triggers an alert.',
     '83 standardized fields, including the daily record ID','83 → 128 → 64 → 32 → 16 and back to 83','Learning rate 0.001, batch size 1,024, 50 epochs','MSE > '+detectors[2].threshold.toFixed(8)+' (rounded)'],
   ['Adversarial training','A generator creates synthetic flows. The discriminator learns to separate them from real benign flows. At inference, only the discriminator runs. We subtract its output from one to get the anomaly score.',
-    '86 features scaled with benign training minima and maxima, without clipping','86 → 256 → 128 → 128 → 128 → 128 → 1, ReLU hidden layers and sigmoid output','1,140,495 benign flows, 10 epochs, batch size 512','1 − D(x) > '+detectors[3].threshold+' (99th percentile on benign validation flows)']
+    '86 features scaled with benign training minima and maxima, without clipping','86 → 256 → 128 → 128 → 128 → 128 → 1, ReLU hidden layers and sigmoid output','1,140,495 benign flows, 10 epochs, batch size 512','1 − D(x) > '+detectors[3].threshold+' (95th percentile on benign validation flows)']
 ]
 export function DetectorSelector({index,choose,multiclass=false}:{index:number,choose:(i:number)=>void,multiclass?:boolean}){
   return <div className="model-switch" role="group" aria-label="Detector">
@@ -111,7 +111,7 @@ export function Models(){
       </div>
       <dl className="model-facts">{spec.map((fact,i)=><div key={i}><dt>{['Input','Architecture','Training','Alert rule'][i]}</dt><dd>{fact}</dd></div>)}</dl>
     </div>
-    <p className="caption">Diagrams illustrate the binary detectors.{model===1&&' The MLP uses checkpoint E2-A in both labs.'}</p>
+    <p className="caption">Diagrams illustrate the binary detectors.{model===3&&' We chose the threshold with the highest validation F1 among seven candidates, subject to a 5% false alarm limit. The baseline used the 99th percentile.'}{model===1&&' The MLP uses checkpoint E2-A in both labs.'}</p>
   </>
 }
 
@@ -132,7 +132,7 @@ export function Limits(){
       <p>112 held-out rows shared a Flow ID with training. A connection can recur, so Flow ID alone cannot identify a sample. We cannot guarantee that every incident stayed within a single partition.</p>
     </details>
     <details><summary>What browser parity covers</summary>
-      <p>Checks used 284,675 known-class flows and 887 held-out attacks. JavaScript evaluated the saved trees, and ONNX Runtime evaluated the neural models on prepared inputs. XGBoost scores matched exactly. Neural scores differed slightly in floating-point arithmetic, with no changed decisions.</p>
+      <p>Checks used 284,675 known-class flows and 887 held-out attacks. JavaScript evaluated the saved trees, and ONNX Runtime evaluated the neural models on prepared inputs. XGBoost scores matched exactly. Chrome and Python agreed on all decisions. In a separate native ONNX CPU check, one GAN score at the optimized threshold rounded up and triggered an extra alert.</p>
     </details>
   </>
 }

@@ -26,6 +26,11 @@ test('public four-model inference on every recorded example',async t=>{
   assert.equal(await page.locator('.decision,.truth').count(),0)
   await page.getByRole('button',{name:'Run in browser'}).click()
   await page.locator('.truth').waitFor()
+  await select.selectOption('1')
+  await page.getByRole('button',{name:'Run in browser'}).click()
+  await page.locator('.truth').waitFor()
+  assert.equal(await page.locator('.verdict').last().innerText(),'Attack')
+  assert.match(await page.locator('.gan-note').innerText(),/Normal$/)
   for(let i=0;i<n;i++){
     await select.selectOption(String(i))
     assert.equal(await page.locator('.decision,.truth').count(),0)
@@ -87,15 +92,16 @@ test('zero-day runs verify all six families and hide partial or stale results',a
   await hidden()
   await page.emulateMedia({reducedMotion:'reduce'})
   const cases=[
-    ['Heartbleed',11,11,0],['Botnet',736,45,23],['Infiltration',36,35,15],
-    ['Web Attack - Brute Force',73,73,3],['Web Attack - SQL Injection',13,1,1],['Web Attack - XSS',18,18,0]
+    ['Heartbleed',11,11,1,0],['Botnet',736,45,44,23],['Infiltration',36,35,23,15],
+    ['Web Attack - Brute Force',73,73,73,3],['Web Attack - SQL Injection',13,1,1,1],['Web Attack - XSS',18,18,1,0]
   ]
-  for(const [label,n,ae,gan] of cases){
+  for(const [label,n,ae,gan,baseline] of cases){
     await select.selectOption(label)
     await hidden()
     await run.click()
     await page.locator('.truth,[role=alert]').first().waitFor()
     assert.equal(await page.getByRole('alert').count(),0,label)
+    assert.equal(await page.locator('.gan-note').innerText(),`Optimized · Baseline detected ${baseline} of ${n}`)
     assert.deepEqual(await page.locator('.verdict').allTextContents(),[0,0,ae,gan].map(h=>h+' of '+n+' detected'))
     assert.deepEqual(await page.locator('.decision dd').allTextContents(),
       [0,0,ae,gan].flatMap(h=>[String(n-h),Number((100*h/n).toFixed(2))+'%']))

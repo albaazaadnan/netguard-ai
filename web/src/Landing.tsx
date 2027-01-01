@@ -133,7 +133,7 @@ export function Landing(){
           <div><span className="chapterNo">04 / Results</span>
             <h2>What {accuracy} missed</h2>
             <p>XGBoost classified {accuracy} of familiar test flows correctly. On the separate set of {total} unseen attacks, <strong>both XGBoost and the MLP missed every one.</strong></p>
-            <p>The GAN flagged {hits[3]} and the Autoencoder flagged {hits[2]}. Both raised more false alarms on familiar traffic.</p>
+            <p>The GAN flagged {hits[3]} attacks at the optimized threshold, up from {results.held.reduce((n,r)=>n+r.baselineHits,0)} at baseline. The Autoencoder flagged {hits[2]}.</p>
           </div>
           <FamilyChart/>
         </div>

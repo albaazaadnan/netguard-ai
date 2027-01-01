@@ -1,0 +1,74 @@
+{
+  "checkpoints": {
+    "gan/binary_scores.npz": "0504fe4c6c58a7114b8449fc0dba3e4de614b6f84dd98502ece9115dfa2b290c",
+    "gan/gan.pt": "d43f629f80eea3eaff837167b633ead7611e88394907c940aabebbfdb27b8697",
+    "gan/scaler.joblib": "ba5493d2a24d736f5b3f1f85472b6e8a80c981c77d69a14ab018b3b38b8ade54",
+    "gan/threshold.json": "2b083d4be564f6640ae099ca905db547fb1cd13e45195abc2ee2bd61e1c804c8",
+    "gan/zeroday_scores.npy": "95a8b2f740a33442031144c77104e2d73308a3739aa0627bd8ff5e98ccc11305"
+  },
+  "onnx": "5afd6d20c4d928eb50ed24e5a9d395d85647e9ed4a2ba7ea4f5c76af6da2cc2a",
+  "thresholds": {
+    "gan": 0.005975993350148201
+  },
+  "splits": {
+    "test": {
+      "gan": {
+        "count": 284675,
+        "matrix": [
+          [
+            225371,
+            2337
+          ],
+          [
+            29343,
+            27624
+          ]
+        ],
+        "saved": {
+          "max_abs": 1.1920928955078125e-7,
+          "changed": 0
+        },
+        "cpu": {
+          "max_abs": 2.384185791015625e-7,
+          "changed": 0
+        },
+        "browser": {
+          "count": 284675,
+          "max_abs": 7.152557373046875e-7,
+          "max_scaled": 7.152557373046875e-7,
+          "changed": 0
+        }
+      }
+    },
+    "zeroday": {
+      "gan": {
+        "count": 887,
+        "matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            845,
+            42
+          ]
+        ],
+        "saved": {
+          "max_abs": 0,
+          "changed": 0
+        },
+        "cpu": {
+          "max_abs": 1.7881393432617188e-7,
+          "changed": 0
+        },
+        "browser": {
+          "count": 887,
+          "max_abs": 2.384185791015625e-7,
+          "max_scaled": 2.384185791015625e-7,
+          "changed": 0
+        }
+      }
+    }
+  },
+  "chrome": "159.0.8154.113"
+}
